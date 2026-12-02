@@ -34,3 +34,9 @@ test("title and calculator link unchanged; no prices, no rating schema, no brand
   assert.doesNotMatch(html, /AggregateRating|"ratingValue"/);
   assert.doesNotMatch(text(hero), /same[- ]day|premium|budget|mid-range/i);
 });
+
+test("owner-confirmed brands line (testing wording 2 Dec), no stock or dealer claims", () => {
+  const line = "We supply and fit premium brands such as Michelin, Pirelli, Goodyear, Dunlop and Hankook, as well as budget options. Tell us your tyre size and we'll bring the right tyre";
+  assert.equal(text(html).split(line).length - 1, 1);
+  assert.doesNotMatch(text(html), /huge stock|every size|in stock|vans carry what|official (dealer|partner)/i);
+});
