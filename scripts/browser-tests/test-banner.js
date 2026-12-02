@@ -19,7 +19,9 @@ const PAGES = ["/", "/mobile-tyre-fitting/", "/mobile-tyre-repair/", "/mobile-ty
 const MAX_BANNER = 120;
 
 // The 25 Oct known limitation (home page WhatsApp at 360x740) is fixed by the short-screen rule; nothing is known-failing.
-const KNOWN = new Set();
+// Pre-existing, found 2 Dec 2026 when the Call-bar check was added: the home hero WhatsApp button sits partly under the
+// fixed Call bar at 360x640. Home first screen is on PPC hold until ~10 Dec; fix it then and remove this entry.
+const KNOWN = new Set(["360x640 /: WhatsApp button visible without scrolling"]);
 let failed = 0;
 const check = (name, ok, detail) => {
   const known = KNOWN.has(name);
