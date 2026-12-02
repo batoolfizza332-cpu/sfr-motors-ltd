@@ -46,6 +46,10 @@ const MEASURE = `(() => {
     const r = el.getBoundingClientRect();
     if (r.top < 0 || r.bottom > vh) return 'below-fold';
     if (b && r.bottom > b.top && r.top < b.bottom) return 'covered';
+    // The fixed bottom Call bar (main.js adds .sfr-callbar on phones) must not hide the hero buttons either.
+    const bar = document.querySelector('.sfr-callbar');
+    const cb = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
+    if (cb && cb.height > 0 && r.bottom > cb.top && r.top < cb.bottom) return 'under-callbar';
     return 'visible';
   };
   const btn = (cls) => { const e = card && card.querySelector(cls); if (!e) return null; const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.top >= 0 && r.bottom <= vh }; };
