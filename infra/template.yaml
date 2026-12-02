@@ -457,14 +457,8 @@ Resources:
 
             // Pretty-path pages served from a differently named file: public slug -> file (no .html)
             var special = {
-                '24-7-mobile-tyre-replacement': 'emergency-tyre-change',
-                'about-us': 'about',
-                'contact-us': 'contact',
-                'mobile-trailer-and-caravan-tyre-fitting': 'caravan-trailer-tyre-fitting',
-                'mobile-tyre-puncture-repair': 'mobile-puncture-repair',
-                'tyre-pressure-monitoring-system': 'tpms-services',
-                'van-tyre-replacement-services': 'van-tyre-replacement',
-                'mobile-tyre-fitting-in-addiewell': 'mobile-tyre-fitting-addiewell'
+                '24-7-mobile-tyre-replacement': 'emergency-tyre-change', 'about-us': 'about', 'contact-us': 'contact', 'mobile-trailer-and-caravan-tyre-fitting': 'caravan-trailer-tyre-fitting',
+                'mobile-tyre-puncture-repair': 'mobile-puncture-repair', 'tyre-pressure-monitoring-system': 'tpms-services', 'van-tyre-replacement-services': 'van-tyre-replacement', 'mobile-tyre-fitting-in-addiewell': 'mobile-tyre-fitting-addiewell'
             };
             // Pretty-path pages whose file name equals the slug
             var same = (
@@ -505,42 +499,12 @@ Resources:
             ).split(' ');
             // Legacy WordPress URLs (matched with or without a trailing slash) -> 301 destination
             var legacy = {
-                '/locking-wheel-nut-removal-bathgate': '/mobile-locking-wheel-nut-removal/',
-                '/24-7-mobile-tyre-replacement-in-edinburgh': '/mobile-tyre-fitting-edinburgh/',
-                '/emergency-tyre-fitter-edinburgh-falkirk': '/24-7-mobile-tyre-replacement/',
-                '/caravan-trailer-tyre-fitting': '/mobile-trailer-and-caravan-tyre-fitting/',
-                '/mobile-puncture-repair': '/mobile-tyre-puncture-repair/',
-                '/tpms-services': '/tyre-pressure-monitoring-system/',
-                '/van-tyre-replacement': '/van-tyre-replacement-services/',
-                '/why-professional-mobile-tyre-services-are-information-to-all-drivers': '/why-professional-mobile-tyre-services-are-essential-for-modern-drivers/',
-                '/tyre-puncture-repair-near-me-west-lothian': '/mobile-tyre-repair-edinburgh-west-lothian/',
-                '/tyres-bathgate-guide': '/van-tyre-replacement-services/',
-                '/expert-locking-wheel-nut-removal': '/mobile-locking-wheel-nut-removal/',
-                '/tyre-replacement-call-out-bathgate': '/mobile-tyre-fitting-bathgate/',
-                '/best-emergency-locking-wheel-nut-removal-in-west-lothian': '/mobile-locking-wheel-nut-removal/',
-                '/locking-wheel-nut-removal': '/mobile-locking-wheel-nut-removal/',
-                '/locking-wheel-nut-removal.html': '/mobile-locking-wheel-nut-removal/',
-                '/mobile-tyre-fitting-fauldhouse': '/mobile-tyre-fitting-whitburn/',
-                '/best-mobile-tyre-fitter-west-lothian': '/mobile-tyre-fitting-west-lothian/',
-                '/mobile-tyre-fitting-bathgate-questions': '/mobile-tyre-fitting-bathgate/',
-                '/tyre-lifespan-mobile-tyre-repair-guide': '/tyre-lifespan/',
-                '/behind-the-scenes-what-tools-do-mobile-tyre-fitters-really-use': '/what-tools-do-mobile-tyre-fitters-use/',
-                '/mobile-tyre-fitting-broxburn.html': '/broxburn/',
-                '/24-7-mobile-tire-replacement': '/24-7-mobile-tyre-replacement/',
-                '/mobile-tyre-fitting-Wishaw': '/mobile-tyre-fitting-wishaw/',
-                '/spare-wheel-delete-why-new-cars-dont-have-them-and-what-the-data-says-about-repair-kits': '/mobile-tyre-puncture-repair/',
-                '/tyre-puncture-repair-vs-replacement-when-should-you-fix-or-replace': '/mobile-tyre-puncture-repair/',
-                '/about': '/about-us/',
-                '/cookie-policy': '/privacy-policy/',
-                '/sfr-mobile-tyre-fitting-livingston': '/mobile-tyre-fitting-livingston/',
-                '/how-mobile-tyre-repair-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/',
-                '/blog/how-mobile-tyre-fitting-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/',
-                '/mobile-tyre-fitting-livingston-sfr-motors-ltds-premium-at-home-service': '/mobile-tyre-fitting-livingston/',
-                '/mobile-tyre-fitting-bathgate-convenient-tyre-solutions-at-your-doorstep': '/mobile-tyre-fitting-bathgate/',
-                '/what-is-mobile-tyre-fittings': '/what-is-mobile-tyre-fitting/',
-                '/what-to-expect-from-a-same-day-mobile-car-repair-service': '/mobile-tyre-fitting/',
-                '/motors-tire-pressure-off-road': '/tyre-pressure-monitoring-system/',
-                '/blog/category/uncategorized': '/blog/'
+                '/locking-wheel-nut-removal-bathgate': '/mobile-locking-wheel-nut-removal/', '/24-7-mobile-tyre-replacement-in-edinburgh': '/mobile-tyre-fitting-edinburgh/', '/emergency-tyre-fitter-edinburgh-falkirk': '/24-7-mobile-tyre-replacement/', '/caravan-trailer-tyre-fitting': '/mobile-trailer-and-caravan-tyre-fitting/', '/mobile-puncture-repair': '/mobile-tyre-puncture-repair/', '/tpms-services': '/tyre-pressure-monitoring-system/', '/van-tyre-replacement': '/van-tyre-replacement-services/', '/why-professional-mobile-tyre-services-are-information-to-all-drivers': '/why-professional-mobile-tyre-services-are-essential-for-modern-drivers/',
+                '/tyre-puncture-repair-near-me-west-lothian': '/mobile-tyre-repair-edinburgh-west-lothian/', '/tyres-bathgate-guide': '/van-tyre-replacement-services/', '/expert-locking-wheel-nut-removal': '/mobile-locking-wheel-nut-removal/', '/tyre-replacement-call-out-bathgate': '/mobile-tyre-fitting-bathgate/', '/best-emergency-locking-wheel-nut-removal-in-west-lothian': '/mobile-locking-wheel-nut-removal/', '/locking-wheel-nut-removal': '/mobile-locking-wheel-nut-removal/', '/locking-wheel-nut-removal.html': '/mobile-locking-wheel-nut-removal/', '/mobile-tyre-fitting-fauldhouse': '/mobile-tyre-fitting-whitburn/',
+                '/best-mobile-tyre-fitter-west-lothian': '/mobile-tyre-fitting-west-lothian/', '/mobile-tyre-fitting-bathgate-questions': '/mobile-tyre-fitting-bathgate/', '/tyre-lifespan-mobile-tyre-repair-guide': '/tyre-lifespan/', '/behind-the-scenes-what-tools-do-mobile-tyre-fitters-really-use': '/what-tools-do-mobile-tyre-fitters-use/', '/mobile-tyre-fitting-broxburn.html': '/broxburn/', '/24-7-mobile-tire-replacement': '/24-7-mobile-tyre-replacement/', '/mobile-tyre-fitting-Wishaw': '/mobile-tyre-fitting-wishaw/', '/spare-wheel-delete-why-new-cars-dont-have-them-and-what-the-data-says-about-repair-kits': '/mobile-tyre-puncture-repair/',
+                '/tyre-puncture-repair-vs-replacement-when-should-you-fix-or-replace': '/mobile-tyre-puncture-repair/', '/about': '/about-us/', '/cookie-policy': '/privacy-policy/', '/sfr-mobile-tyre-fitting-livingston': '/mobile-tyre-fitting-livingston/', '/how-mobile-tyre-repair-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/', '/blog/how-mobile-tyre-fitting-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/', '/mobile-tyre-fitting-livingston-sfr-motors-ltds-premium-at-home-service': '/mobile-tyre-fitting-livingston/', '/mobile-tyre-fitting-bathgate-convenient-tyre-solutions-at-your-doorstep': '/mobile-tyre-fitting-bathgate/',
+                '/what-is-mobile-tyre-fittings': '/what-is-mobile-tyre-fitting/', '/what-to-expect-from-a-same-day-mobile-car-repair-service': '/mobile-tyre-fitting/', '/motors-tire-pressure-off-road': '/tyre-pressure-monitoring-system/', '/blog/category/uncategorized': '/blog/', '/best-mobile-tyre-fitters-bathgate': '/mobile-tyre-fitting-bathgate/', '/best-mobile-tyre-fitting-livingston': '/mobile-tyre-fitting-livingston/', '/on-demand-mobile-tire-fitting': '/emergency-mobile-tyre-fitting/', '/spare-wheel-change-services': '/24-7-mobile-tyre-replacement/',
+                '/spare-wheel-change': '/24-7-mobile-tyre-replacement/', '/tyre-puncture-repair': '/mobile-tyre-puncture-repair/', '/trade-fleet-tyres': '/trade-fleet-tyre-services/', '/mobile-tyre-replacement': '/mobile-tyre-replacement.html', '/2025/07/15/motorcycle-tire-pressure-off-road': '/blog/'
             };
 
             var bare = uri.length > 1 && uri.charAt(uri.length - 1) === '/' ? uri.slice(0, -1) : uri;
