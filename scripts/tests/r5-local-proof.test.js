@@ -24,3 +24,19 @@ test("the recent-job sentence appears on no other page (no copy-paste between to
   const hits = fs.readdirSync(dir).filter((f) => f.endsWith(".html") && fs.readFileSync(path.join(dir, f), "utf8").includes("Teslas, Porsches and Toyota SUVs"));
   assert.deepEqual(hits, ["mobile-tyre-fitting-livingston.html"]);
 });
+
+const CARDS = {
+  "mobile-tyre-fitting-linlithgow.html": ["Two Tyres At Night Near Westfield", "near the Westfield roundabout, we fitted two tyres at night on a BMW after both were damaged by a pothole"],
+  "mobile-tyre-fitting-whitburn.html": ["Two Pothole-Damaged Tyres For A Taxi", "We recently fitted two new tyres for a taxi driver in Whitburn after both were damaged in a pothole"],
+  "mobile-tyre-fitting-edinburgh.html": ["From A Petrol Station Forecourt To The City Centre", "a driver waiting on a petrol station forecourt, where we fitted a new TPMS sensor valve stem"],
+};
+for (const [file, [h3, phrase]] of Object.entries(CARDS)) {
+  test(`${file}: owner-confirmed recent-job card (4th item in the scenarios grid), no brand of forecourt named`, () => {
+    const h = fs.readFileSync(path.join(__dirname, "..", "..", "site", file), "utf8");
+    const g = h.slice(h.indexOf('id="sfr-loc-scenarios-heading"'), h.indexOf("</section>", h.indexOf('id="sfr-loc-scenarios-heading"')));
+    assert.equal((g.match(/class="sfr-guide__item"/g) || []).length, 4);
+    assert.ok(g.includes(`<h3>${h3}</h3>`));
+    assert.ok(g.includes(phrase));
+    assert.doesNotMatch(g, /BP|£\s?\d|specialist|regularly|every size|in stock/i);
+  });
+}
