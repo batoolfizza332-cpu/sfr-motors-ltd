@@ -32,6 +32,7 @@ test("caravan page: horse trailer section with the approved facts and a real, si
   assert.match(sec, /<h2 class="sfr-about__title" id="sfr-ctf-horse-heading">Horse Trailer Tyres, Fitted Where It&rsquo;s Parked<\/h2>/);
   assert.match(text(sec), /towed horse trailers at your yard, field, home or the roadside, usually the same day/);
   assert.match(text(sec), /We don’t work on lorry horseboxes or HGVs/);
+  assert.match(text(sec), /Where needed, the trailer is unhitched first, and the tyres are changed on site/);
   assert.match(sec, /job-horse-trailer-yard-tyre-change-1080\.webp"[\s\S]*?loading="lazy"[\s\S]*?width="1080"[\s\S]*?height="1440"/);
   assert.doesNotMatch(text(sec), /often the same day|7\.5|£|part[- ]worn|alignment|specialist/i);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
