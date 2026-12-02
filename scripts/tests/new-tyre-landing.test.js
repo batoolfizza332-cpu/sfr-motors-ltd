@@ -14,14 +14,14 @@ const hero = (html.match(/<section class="sfr-page-hero"[\s\S]*?<\/section>/) ||
 const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&ndash;/g, "–").replace(/&rsquo;/g, "’").replace(/\s+/g, " ").trim();
 
 test("H1 is the owner-approved new-tyre wording, exactly one H1", () => {
-  assert.match(hero, /<h1 class="sfr-page-hero__title" id="sfr-mtr-h1">New Tyres Supplied &amp; Fitted at Your Home or Work<\/h1>/);
+  assert.match(hero, /<h1 class="sfr-page-hero__title" id="sfr-mtr-h1">New Tyres Supplied &amp; Fitted at Home, Work or the Roadside<\/h1>/);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
 });
 
 test("hero asks for the tyre size on WhatsApp with a pre-filled message, plus Call", () => {
   assert.match(text(hero), /Send us your tyre size on WhatsApp/);
   assert.match(text(hero), /205\/55 R16/);
-  assert.match(text(hero), /Usually with you in 40–60 minutes/);
+  assert.match(text(hero), /Usually with you in 40–60 minutes; we’ll confirm the time when you send your size\./);
   assert.match(hero, /href="tel:\+441312020289"/);
   assert.match(hero, /href="https:\/\/wa\.me\/447448427154\?text=Hi%20SFR%2C%20I%20need%20new%20tyres\.%20My%20tyre%20size%20is%3A%20"/);
   assert.match(text(hero), /Send Tyre Size on WhatsApp/);
