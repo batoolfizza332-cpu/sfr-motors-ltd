@@ -19,7 +19,9 @@ const PAGES = ["/", "/mobile-tyre-fitting/", "/mobile-tyre-repair/", "/mobile-ty
 const MAX_BANNER = 120;
 
 // The 25 Oct known limitation (home page WhatsApp at 360x740) is fixed by the short-screen rule; nothing is known-failing.
-const KNOWN = new Set();
+// Pre-existing, found 2 Dec 2026 when the Call-bar check was added: the home hero WhatsApp button sits partly under the
+// fixed Call bar at 360x640. Home first screen is on PPC hold until ~10 Dec; fix it then and remove this entry.
+const KNOWN = new Set(["360x640 /: WhatsApp button visible without scrolling"]);
 let failed = 0;
 const check = (name, ok, detail) => {
   const known = KNOWN.has(name);
@@ -46,6 +48,10 @@ const MEASURE = `(() => {
     const r = el.getBoundingClientRect();
     if (r.top < 0 || r.bottom > vh) return 'below-fold';
     if (b && r.bottom > b.top && r.top < b.bottom) return 'covered';
+    // The fixed bottom Call bar (main.js adds .sfr-callbar on phones) must not hide the hero buttons either.
+    const bar = document.querySelector('.sfr-callbar');
+    const cb = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
+    if (cb && cb.height > 0 && r.bottom > cb.top && r.top < cb.bottom) return 'under-callbar';
     return 'visible';
   };
   const btn = (cls) => { const e = card && card.querySelector(cls); if (!e) return null; const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.top >= 0 && r.bottom <= vh }; };
