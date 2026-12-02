@@ -1269,7 +1269,7 @@ const LOCATION_LINK_MAP = {
   "mobile-tyre-fitting-linlithgow.html": [["Bathgate", "mobile-tyre-fitting-bathgate.html"], ["Livingston", "mobile-tyre-fitting-livingston.html"], ["Bo’ness", "mobile-tyre-fitting-boness.html"]],
   "mobile-tyre-fitting-boness.html": [["Linlithgow", "mobile-tyre-fitting-linlithgow.html"]],
   "mobile-tyre-fitting-west-calder.html": [["Addiewell", "mobile-tyre-fitting-addiewell.html"]],
-  "mobile-tyre-fitting-addiewell.html": [["West Calder", "mobile-tyre-fitting-west-calder.html"]],
+  "mobile-tyre-fitting-addiewell.html": [["West Calder", "mobile-tyre-fitting-west-calder.html"], ["Whitburn", "mobile-tyre-fitting-whitburn.html"]], // Whitburn added by R2 (3 Dec 2026)
   "mobile-tyre-fitting-kirkliston.html": [["Broxburn", "broxburn.html"]],
   // Pilot town pages (1 Nov 2026), generated from data/locations-pilot.json.
   "mobile-tyre-fitting-uphall.html": [["Broxburn", "broxburn.html"], ["Livingston", "mobile-tyre-fitting-livingston.html"]],
