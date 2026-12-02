@@ -15,13 +15,13 @@ const grid = html.slice(html.indexOf('id="sfr-loc-scenarios-heading"'), html.ind
 test("Livingston has the owner-confirmed run-flat recent-job card inside the scenarios grid", () => {
   assert.equal((grid.match(/class="sfr-guide__item"/g) || []).length, 4);
   assert.match(grid, /<h3>A Run-Flat Tyre Fitted At The Car<\/h3>/);
-  assert.match(grid, /We have fitted a run-flat tyre for a driver in Livingston, and recent jobs around the town have included Teslas, Porsches and Toyota SUVs\./);
+  assert.match(grid, /We have fitted a run-flat tyre for a driver in Livingston, and recent jobs around the town have included a Tesla, a Porsche and Toyota SUVs\./);
   assert.doesNotMatch(grid, /£\s?\d|specialist|every size|in stock|regularly/i);
 });
 
 test("the recent-job sentence appears on no other page (no copy-paste between towns)", () => {
   const dir = path.join(__dirname, "..", "..", "site");
-  const hits = fs.readdirSync(dir).filter((f) => f.endsWith(".html") && fs.readFileSync(path.join(dir, f), "utf8").includes("Teslas, Porsches and Toyota SUVs"));
+  const hits = fs.readdirSync(dir).filter((f) => f.endsWith(".html") && fs.readFileSync(path.join(dir, f), "utf8").includes("a Tesla, a Porsche and Toyota SUVs"));
   assert.deepEqual(hits, ["mobile-tyre-fitting-livingston.html"]);
 });
 
