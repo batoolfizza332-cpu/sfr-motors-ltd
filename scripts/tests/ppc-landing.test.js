@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const html = fs.readFileSync(path.join(__dirname, "..", "..", "site", "mobile-tyre-repair.html"), "utf8");
-const hero = (html.match(/<section class="sfr-page-hero"[\s\S]*?<\/section>/) || [""])[0];
+const hero = (html.match(/<section class="sfr-page-hero[^"]*"[\s\S]*?<\/section>/) || [""])[0];
 const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&ndash;/g, "–").replace(/\s+/g, " ").trim();
 
 test("the hero leads with the puncture message, the true 40–60 minute line and Call + WhatsApp", () => {
