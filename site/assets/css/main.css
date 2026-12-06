@@ -100,6 +100,8 @@ a { text-underline-offset: 2px; }
 .sfr-header__brand img { width: 100%; height: 100%; border-radius: 5px; display: block; }
 .sfr-header__brand-text { line-height: 1.15; }
 .sfr-header__brand-name { display: block; font-weight: 900; font-size: 22px; letter-spacing: -0.01em; }
+/* Full business name (owner 6 Dec): "Mobile Tyre Fitters" sits on its own smaller line so the lockup still fits on phones. */
+.sfr-header__brand-sub { display: block; font-size: .62em; font-weight: 800; letter-spacing: 0; }
 .sfr-header__brand-motto { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #bfbfbf; }
 
 .sfr-nav { display: flex; align-items: center; gap: 28px; }
