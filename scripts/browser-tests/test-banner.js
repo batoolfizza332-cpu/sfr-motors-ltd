@@ -60,6 +60,8 @@ const MEASURE = `(() => {
     height: b ? Math.round(b.height) : 0,
     wa: state(first("a[href*='wa.me']")),
     call: state(first("a[href^='tel:']")),
+    // Ad landing heroes (6 Dec): the Google rating text must be fully visible too (not under the Call bar or the cookie card).
+    rating: document.querySelector('main .sfr-page-hero__rating') ? state(document.querySelector('main .sfr-page-hero__rating')) : null,
     accept: btn('.sfr-consent__btn--accept'), reject: btn('.sfr-consent__btn--reject'), choose: btn('.sfr-consent__btn--save'),
     privacy: !!(card && card.querySelector('a[href*="privacy"]')),
     textPx: textEl ? parseFloat(getComputedStyle(textEl).fontSize) : 0,
@@ -81,6 +83,7 @@ const MEASURE = `(() => {
         check(`${tag}: banner ${m.height}px <= ${MAX_BANNER}px`, m.height > 0 && m.height <= MAX_BANNER, m.height);
         check(`${tag}: WhatsApp button visible without scrolling`, m.wa === "visible", m.wa);
         check(`${tag}: Call button visible without scrolling`, m.call === "visible", m.call);
+        if (m.rating !== null) check(`${tag}: Google rating text fully visible without scrolling`, m.rating === "visible", m.rating);
         check(`${tag}: Accept and Reject the same size, at least 44px tall`, m.accept && m.reject && m.accept.w === m.reject.w && m.accept.h === m.reject.h && m.accept.h >= 44 && m.accept.visible && m.reject.visible, { accept: m.accept, reject: m.reject });
         check(`${tag}: Choose (>=44px) and the Privacy Policy link kept`, m.choose && m.choose.h >= 44 && m.choose.visible && m.privacy, { choose: m.choose, privacy: m.privacy });
         check(`${tag}: banner text at least 14px`, m.textPx >= 14, m.textPx);

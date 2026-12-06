@@ -1,5 +1,5 @@
 // PPC landing-page trust request (owner-approved text, 6 Dec 2026): first screen of the 5 ad pages gets
-//   1. a plain-text Google rating line near the buttons (no review count, no link, no schema),
+//   1. a plain-text Google rating line directly above the buttons, one decorative star (no review count, no link, no schema),
 //   2. the sub-line "24/7 mobile tyre fitting — usually with you in 40–60 minutes" under the unchanged H1,
 //   3. the Call button showing the number,
 //   4. a real SFR van/job photo at full strength (WebP/AVIF, explicit size, high priority, not lazy, descriptive alt).
@@ -43,15 +43,16 @@ for (const [file, want] of Object.entries(PAGES)) {
     const after = hero.split("</h1>")[1] || "";
     const firstP = (after.match(/<p class="sfr-page-hero__sub">[\s\S]*?<\/p>/) || [""])[0];
     assert.ok(after.trim().startsWith('<p class="sfr-page-hero__sub">'), "sub-line is the next element after the H1");
-    assert.equal(text(firstP), SUB);
+    // The repair page says "repair" (testing 6 Dec: accuracy).
+    assert.equal(text(firstP), file === "mobile-tyre-repair.html" ? SUB.replace("fitting", "repair") : SUB);
+    assert.equal((text(hero).match(/40–60 minutes/g) || []).length, 1, "the arrival time appears once in the hero");
   });
 
-  test(`${file}: the rating line is plain text near the buttons (no count, no link, no schema)`, () => {
-    const m = hero.match(/<\/div>\s*<p class="sfr-page-hero__rating">([\s\S]*?)<\/p>/);
-    assert.ok(m, "rating line follows the actions block");
-    assert.ok(hero.indexOf("sfr-page-hero__actions") < hero.indexOf("sfr-page-hero__rating"));
-    assert.equal(text(m[1]).replace(/★/g, "").trim(), RATING);
-    assert.match(m[1], /<span class="sfr-page-hero__stars" aria-hidden="true">★★★★★<\/span>/, "stars are decoration only");
+  test(`${file}: the rating line is plain text directly above the buttons (no count, no link, no schema)`, () => {
+    const m = hero.match(/<p class="sfr-page-hero__rating">([\s\S]*?)<\/p>\s*<div class="sfr-page-hero__actions">/);
+    assert.ok(m, "rating line sits directly above the buttons (so the Call bar / cookie card can never cut it)");
+    assert.equal(text(m[1]), "★ " + RATING);
+    assert.match(m[1], /^<span class="sfr-page-hero__star" aria-hidden="true">★<\/span> /, "one decorative star only (5 stars next to 4.9 would overstate it; testing 6 Dec)");
     assert.doesNotMatch(m[1], /<a[\s>]/, "no link (owner rule: no Google review link on the site)");
     assert.doesNotMatch(m[1], /\d{2,}/, "no review count");
     assert.equal(text(html).split(RATING).length - 1, 1, "once per page");
@@ -104,9 +105,9 @@ test("the new hero styles exist in main.css", () => {
   const css = fs.readFileSync(path.join(SITE, "assets", "css", "main.css"), "utf8");
   assert.match(css, /\.sfr-page-hero__sub\{/);
   assert.match(css, /\.sfr-page-hero__rating\{/);
-  assert.match(css, /\.sfr-page-hero__stars\{/);
+  assert.match(css, /\.sfr-page-hero__star\{/);
   // Short phones: tighter spacing keeps both hero buttons above the fixed Call bar (checked live in test-banner.js).
-  assert.match(css, /@media \(max-width:600px\) and \(max-height:760px\)\{\s*\.sfr-page-hero--lp\{padding-top:28px;\}/);
+  assert.match(css, /@media \(max-width:600px\) and \(max-height:860px\)\{\s*\.sfr-page-hero--lp\{padding-top:16px;\}/);
 });
 
 test("all five heroes carry the --lp modifier used by the short-phone spacing rule", () => {

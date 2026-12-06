@@ -15,7 +15,7 @@ const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&ndash;/g, "–").replac
 
 test("the hero leads with the puncture message, the true 40–60 minute line and Call + WhatsApp", () => {
   assert.match(text(hero), /Puncture or Flat Tyre\?/);
-  assert.match(text(hero), /Usually with you in 40–60 minutes/);
+  assert.match(text(hero), /usually with you in 40–60 minutes/);
   assert.match(hero, /href="tel:\+441312020289"/);
   assert.match(hero, /href="https:\/\/wa\.me\/447448427154/);
   assert.match(text(hero), /if it's safe to repair, or replace it/, "never promise that every puncture can be repaired");
