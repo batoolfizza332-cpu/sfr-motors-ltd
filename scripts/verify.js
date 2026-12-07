@@ -1000,11 +1000,14 @@ function checkOwnerApprovedCorrections(pages) {
   if (!/^Allow:\s*\/\s*$/m.test(any) || /^Disallow:\s*\S/m.test(any)) fail(check, "robots.txt must keep general crawling (and rendering assets) allowed.", "site/robots.txt", "Keep `User-agent: *` with `Allow: /` and no Disallow rules.");
   if (!/^Sitemap:\s*https:\/\/sfrmotors\.co\.uk\/sitemap\.xml\s*$/m.test(robots)) fail(check, "robots.txt lost its Sitemap line.", "site/robots.txt", "Restore `Sitemap: https://sfrmotors.co.uk/sitemap.xml`.");
 
-  // -- no street address; the London registered-office address is not shown anywhere (owner instruction) ------
+  // -- business address only in the exact GBP form; the London registered-office address is not shown anywhere ------
+  // Owner order 7 Dec 2026 (NAP-standard-2026-12-07.md): copy the live Google Business Profile exactly,
+  // "39 S Loch Park, Bathgate EH48 2QZ". Any other spelling ("South Loch Park"), postcode or Plus Code fails.
+  const exactNap = (s) => s.replace(/39 S Loch Park, Bathgate EH48 2QZ/g, "").replace(/"streetAddress": ?"39 S Loch Park"/g, "").replace(/"postalCode": ?"EH48 2QZ"/g, "").replace(/streetAddress: "39 S Loch Park"/g, "").replace(/postalCode: "EH48 2QZ"/g, "");
   const walk = (p) => (fs.statSync(path.join(ROOT, p)).isDirectory() ? fs.readdirSync(path.join(ROOT, p)).flatMap((f) => (f === "node_modules" ? [] : walk(path.posix.join(p, f)))) : [p]);
   for (const rel of ["site", "SFR_Website_Info.txt"].flatMap(walk)) {
     if (!/\.(html|js|css|txt|xml|yaml|json|md)$/.test(rel)) continue;
-    if (/loch park|EH48|W932\+|streetAddress|postalCode/i.test(read(rel))) fail(check, "A street address / postcode / Plus Code for the working location appears in the source.", rel, "SFR Motors is a service-area business; the public location is Bathgate, West Lothian only.");
+    if (/loch park|EH48|W932\+|streetAddress|postalCode/i.test(exactNap(read(rel)))) fail(check, "A street address / postcode / Plus Code appears in a form other than the exact GBP address.", rel, 'Use exactly "39 S Loch Park, Bathgate EH48 2QZ" (schema: streetAddress "39 S Loch Park", postalCode "EH48 2QZ").');
     if (/beverl(e)?y|edgware|HA8\s?5NH/i.test(read(rel))) fail(check, "The incorrect London registered-office address (Beverley Drive / Edgware / HA8 5NH) appears in the source.", rel, "The owner has asked for it not to be shown; remove it.");
   }
   for (const [file, page] of Object.entries(pages)) {
