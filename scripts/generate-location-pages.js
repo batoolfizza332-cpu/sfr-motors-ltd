@@ -126,7 +126,7 @@ function render(t, base) {
   ] };
   const service = { "@context": "https://schema.org", "@type": "Service", name: `Mobile Tyre Fitting ${t.town}`, serviceType: "Mobile Tyre Fitting", url, areaServed: [t.town],
     provider: { "@type": "AutomotiveBusiness", name: "SFR Motors Ltd Mobile Tyre Fitters", legalName: "SFR Motors Ltd", telephone: "+441312020289", url: `${DOMAIN}/`,
-      address: { "@type": "PostalAddress", addressLocality: "Bathgate", addressRegion: "West Lothian", addressCountry: "GB" },
+      address: { "@type": "PostalAddress", streetAddress: "39 S Loch Park", addressLocality: "Bathgate", postalCode: "EH48 2QZ", addressCountry: "GB" },
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" } } };
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faqs.map(([q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) } })) };
 
