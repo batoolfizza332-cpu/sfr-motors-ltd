@@ -58,6 +58,13 @@ const COOKIE = (a, d) => `v2:analytics=${a}|ads=${d}`;
 const DL = `[...(window.dataLayer||[])].map(a=>a&&typeof a.length==="number"?Array.from(a):a)`;
 const consentCmds = (p, kind) => p.eval(`${DL}.filter(a=>Array.isArray(a)&&a[0]==="consent"&&a[1]===${JSON.stringify(kind)}).map(a=>a[2])`);
 const configs = (p) => p.eval(`${DL}.filter(a=>Array.isArray(a)&&a[0]==="config").map(a=>a[1])`);
+// Call tracking (Dec 2026): ONE implementation, the GTM "Google Forwarding" tag (requires ad_storage). The site's only job is
+// to push this event once Advertising is granted, after the ad_storage update, so the tag can fire on the same page.
+const ADS_EVENT = "sfr_consent_ads_granted";
+const adsEvents = (p) => p.eval(`${DL}.filter(a=>a&&!Array.isArray(a)&&a.event===${JSON.stringify(ADS_EVENT)}).length`);
+const adsEventAfterGrant = (p) => p.eval(`(()=>{const d=${DL};const e=d.findIndex(a=>a&&!Array.isArray(a)&&a.event===${JSON.stringify(ADS_EVENT)}),g=d.findIndex(a=>Array.isArray(a)&&a[0]==="consent"&&a[1]==="update"&&a[2].ad_storage==="granted");return e>g&&g>=0})()`);
+const noPhoneConfig = (p) => p.eval(`!${DL}.some(a=>Array.isArray(a)&&(a[1]===${JSON.stringify(AW)}||(a[2]&&"phone_conversion_number" in a[2])))`);
+const callScriptReqs = (p) => p.state.requests.filter((r) => /(^|\.)(googleadservices|googlesyndication)\.com$/.test(new URL(r.url).hostname)).length;
 const SEL = { accept: '[data-sfr-consent-all="granted"]', reject: '[data-sfr-consent-all="denied"]', save: "[data-sfr-consent-save]", choose: "[data-sfr-consent-choose]", analytics: '[data-sfr-consent-cat="analytics"]', ads: '[data-sfr-consent-cat="ads"]' };
 // Name of the focused element as a visitor would hear it: checkboxes by category, everything else by its text.
 const focused = (p) => p.eval(`(()=>{const e=document.activeElement;return e.tagName==="INPUT"?"["+e.getAttribute("data-sfr-consent-cat")+"]":e.textContent})()`);
@@ -108,6 +115,7 @@ async function suite(label, viewport) {
   await p.eval(`window.scrollTo(0, document.body.scrollHeight/2)`); await sleep(700);
   await p.eval(`window.scrollTo(0, 0)`); await sleep(1500);
   check("scrolling / waiting is NOT treated as consent (banner stays, nothing granted)", await visible(p, ".sfr-consent__card") && gtagLoads(p) === 0 && !(await consentCookie(p)) && (await gaCookies(p)).length === 0 && (await consentCmds(p, "update")).length === 0);
+  check("no choice yet: no call-tracking trigger event, no phone config, no call-script request", (await adsEvents(p)) === 0 && (await noPhoneConfig(p)) && callScriptReqs(p) === 0);
   check("first-visit banner has no Close button / Escape does not dismiss it", !(await p.eval(`!!document.querySelector('.sfr-consent__close')`)) && (await (async () => { await p.key("Escape"); return visible(p, ".sfr-consent__card"); })()));
   check("banner is first in DOM (reached first by keyboard/screen reader)", await p.eval(`document.body.firstElementChild.id==="sfr-consent"`));
   const banner = await rect(p, ".sfr-consent__card"), vh = viewport.height, vw = viewport.width;
@@ -144,6 +152,7 @@ async function suite(label, viewport) {
   await p.eval(`document.dispatchEvent(new CustomEvent("sfr:quote-submitted"))`); await sleep(800);
   check("phone / WhatsApp clicks and quote event send NOTHING when rejected", collects(p).length === 0 && gtagLoads(p) === 0);
   check("no _ga cookies when rejected", (await gaCookies(p)).length === 0);
+  check("all denied: no call-tracking trigger event, no phone config, no call-script request, no _gcl cookie", (await adsEvents(p)) === 0 && (await noPhoneConfig(p)) && callScriptReqs(p) === 0 && !(await p.cookies()).some((c) => /^(_gcl_|_gac_)/.test(c.name)));
   check("site still functional (nav toggle + quote form present, no JS errors)", await p.eval(`!!document.querySelector('.sfr-nav__toggle')`) && !p.state.console.some((l) => /^(error|exception)/i.test(l) && !/BLOCKED_BY_CLIENT|maps/.test(l)), p.state.console.filter((l) => /^error/.test(l)));
   await p.close();
 
@@ -160,7 +169,8 @@ async function suite(label, viewport) {
   const ups = await consentCmds(p, "update");
   check("consent updated to granted for analytics_storage, ad_storage and ad_user_data", ups.some((u) => u.analytics_storage === "granted") && ups.some((u) => u.ad_storage === "granted" && u.ad_user_data === "granted"), ups);
   check("ad_personalization is never granted", (await p.eval(`${DL}.filter(a=>Array.isArray(a)&&a[0]==="consent").every(a=>a[2].ad_personalization!=="granted")`)), ups);
-  check("dataLayer: one consent default, one js, one GA config, one Ads call-tracking config (no duplicate init)", await p.eval(`(()=>{const d=${DL}.filter(Array.isArray);return d.filter(a=>a[0]==="consent"&&a[1]==="default").length===1&&d.filter(a=>a[0]==="js").length===1&&d.filter(a=>a[0]==="config"&&a[1]===${JSON.stringify(ID)}).length===1&&d.filter(a=>a[0]==="config"&&a[1]===${JSON.stringify(AW)}).length===1})()`), await configs(p));
+  check("dataLayer: one consent default, one js, one GA config (no duplicate init)", await p.eval(`(()=>{const d=${DL}.filter(Array.isArray);return d.filter(a=>a[0]==="consent"&&a[1]==="default").length===1&&d.filter(a=>a[0]==="js").length===1&&d.filter(a=>a[0]==="config"&&a[1]===${JSON.stringify(ID)}).length===1})()`), await configs(p));
+  check("call tracking: exactly one trigger event, after ad_storage is granted; no second (gtag phone_conversion_number) copy", (await adsEvents(p)) === 1 && (await adsEventAfterGrant(p)) && (await noPhoneConfig(p)), { n: await adsEvents(p), c: await configs(p) });
   check("GA config: Google signals and ad personalisation signals off", await p.eval(`(()=>{const g=${DL}.find(a=>Array.isArray(a)&&a[0]==="config"&&a[1]===${JSON.stringify(ID)})[2];return g.allow_google_signals===false&&g.allow_ad_personalization_signals===false})()`));
   check("_ga cookies exist only after accepting", (await gaCookies(p)).length >= 1);
   p.reset(); await p.click('.sfr-topbar a[href^="tel:"]'); await sleep(700);
@@ -181,6 +191,7 @@ async function suite(label, viewport) {
   p.reset(); await p.goto(HOST + "/"); await noNav(p); await sleep(1500);
   cl = collects(p);
   check("persists across reload: no banner; gtag.js and gtm.js loaded once each; one page_view", !(await visible(p, ".sfr-consent__card")) && gtagLoads(p) === 1 && gtmLoads(p) === 1 && cl.length === 1 && cl[0].en === "page_view", { g: gtagLoads(p), m: gtmLoads(p), c: cl.map((c) => c.en) });
+  check("remembered Advertising consent: one call-tracking trigger event on the new page, after the grant", (await adsEvents(p)) === 1 && (await adsEventAfterGrant(p)), await adsEvents(p));
   p.reset(); await p.goto(HOST + "/about-us/"); await noNav(p); await sleep(1500);
   cl = collects(p);
   check("persists on pretty path /about-us/: no banner; one gtag load; one page_view; Ads granted", !(await visible(p, ".sfr-consent__card")) && gtagLoads(p) === 1 && cl.length === 1 && (await consentCmds(p, "update")).some((u) => u.ad_storage === "granted"), { g: gtagLoads(p), c: cl.map((c) => c.en) });
@@ -259,13 +270,13 @@ async function suite(label, viewport) {
   cl = collects(p);
   check("Analytics only: cookie v2:analytics=granted|ads=denied", (await consentCookie(p)).value === COOKIE("granted", "denied"));
   check("Analytics only: gtag.js once, one page_view, analytics_storage granted", gtagLoads(p) === 1 && cl.length === 1 && cl[0].en === "page_view" && (await consentCmds(p, "update")).some((u) => u.analytics_storage === "granted"), { g: gtagLoads(p), c: cl.map((c) => c.en) });
-  check("Analytics only: Ads signals stay denied and Ads call tracking is not configured", (await consentCmds(p, "update")).every((u) => u.ad_storage !== "granted" && u.ad_user_data !== "granted") && !(await configs(p)).includes(AW), { u: await consentCmds(p, "update"), c: await configs(p) });
+  check("Analytics only: Ads signals stay denied and no call-tracking trigger / config / call script", (await consentCmds(p, "update")).every((u) => u.ad_storage !== "granted" && u.ad_user_data !== "granted") && (await adsEvents(p)) === 0 && (await noPhoneConfig(p)) && callScriptReqs(p) === 0, { u: await consentCmds(p, "update"), c: await configs(p) });
   await p.close();
 
   p = await fresh(viewport); await p.goto(HOST + "/"); await noNav(p); await sleep(800);
   await p.click(SEL.choose); await sleep(300); await p.click(SEL.ads); await p.click(SEL.save); await sleep(1500);
   check("Ads only: cookie v2:analytics=denied|ads=granted", (await consentCookie(p)).value === COOKIE("denied", "granted"));
-  check("Ads only: ad_storage + ad_user_data granted, Ads call tracking configured once", (await consentCmds(p, "update")).some((u) => u.ad_storage === "granted" && u.ad_user_data === "granted") && (await configs(p)).filter((c) => c === AW).length === 1, { u: await consentCmds(p, "update"), c: await configs(p) });
+  check("Ads only (Analytics denied): ad_storage + ad_user_data granted; exactly one call-tracking trigger event on the same page, after the grant; no gtag copy", (await consentCmds(p, "update")).some((u) => u.ad_storage === "granted" && u.ad_user_data === "granted") && (await adsEvents(p)) === 1 && (await adsEventAfterGrant(p)) && (await noPhoneConfig(p)), { u: await consentCmds(p, "update"), n: await adsEvents(p), c: await configs(p) });
   check("Ads only: GA4 never loads, analytics_storage never granted, no _ga cookie", gtagLoads(p) === 0 && collects(p).length === 0 && (await gaCookies(p)).length === 0 && (await consentCmds(p, "update")).every((u) => u.analytics_storage !== "granted"));
   p.reset(); await p.click('.sfr-topbar a[href^="tel:"]'); await sleep(600);
   check("Ads only: a phone click sends nothing to Google Analytics", collects(p).length === 0);
