@@ -56,8 +56,10 @@ test("owner rules: 40-60 minutes, no prices, no home street/postcode, no invente
     assert.match(t, /40 60 minutes|40–60 minutes|40-60 minutes/, `${file}: missing 40-60 minutes`);
     assert.doesNotMatch(t, /20[–-]30 min|20 to 30 min|within 30 min/i, `${file}: wrong arrival time`);
     assert.doesNotMatch(t, /£\s?\d|\bprice from\b|\bfrom £/i, `${file}: price`);
-    // No full postcode and no street address anywhere (the business address is never published; verify.js also checks this).
-    assert.doesNotMatch(html, /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b|streetAddress/, `${file}: postcode or street address`);
+    // The only street address / postcode allowed is the business address exactly as the live GBP shows it
+    // (owner order 7 Dec 2026; verify.js also checks this).
+    const napless = html.replace(/39 S Loch Park, Bathgate EH48 2QZ/g, "").replace(/"streetAddress":\s*"39 S Loch Park"/g, "").replace(/"postalCode":\s*"EH48 2QZ"/g, "");
+    assert.doesNotMatch(napless, /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b|streetAddress|postalCode/, `${file}: other postcode or street address`);
     assert.doesNotMatch(t, /\b\d{2,4} (Google )?reviews\b|★|4\.9/i, `${file}: review count / rating`);
   }
 });
