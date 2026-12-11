@@ -113,6 +113,24 @@ const MEASURE = `(() => {
         await p.close();
       }
     }
+    // Owner request 11 Dec 2026: EVERY Call and WhatsApp button in the page content, on every sitemap page, is the brand
+    // orange (no orange/white mix). Inline text links and the Contact info cards are not buttons and are not checked.
+    const fs = require("fs"), path = require("path");
+    const sitemap = fs.readFileSync(path.join(__dirname, "..", "..", "dist", "sitemap.xml"), "utf8");
+    const allPaths = [...sitemap.matchAll(/<loc>https:\/\/sfrmotors\.co\.uk([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+    const BTN = `[...document.querySelectorAll('main a[href^="tel:"], main a[href*="wa.me"]')]
+      .filter((a) => /(btn|__contact--|__whatsapp)/.test(a.className) && a.getBoundingClientRect().width > 0)
+      .map((a) => ({ c: a.className, bg: getComputedStyle(a).backgroundColor }))
+      .filter((x) => x.bg !== "rgb(255, 127, 0)")`;
+    const op = await newPage(browser, { width: 390, height: 844, mobile: true, onIntercept: intercept });
+    const notOrange = [];
+    for (const pagePath of allPaths) {
+      await op.goto(HOST + pagePath);
+      for (const x of await op.eval(BTN)) notOrange.push(`${pagePath} ${x.c} ${x.bg}`);
+    }
+    await op.close();
+    check(`All Call / WhatsApp buttons orange on ${allPaths.length} sitemap pages`, allPaths.length > 50 && notOrange.length === 0, notOrange.slice(0, 15));
+
     // "Reject all" hides the banner, remembers the choice, sets no _ga cookie, and the banner stays away on the next page.
     const p = await newPage(browser, { width: 360, height: 740, mobile: true, onIntercept: intercept });
     await p.goto(HOST + "/");
@@ -128,6 +146,12 @@ const MEASURE = `(() => {
     await sleep(250);
     const fabAfter = await p.eval(`(() => { const f = document.querySelector('.sfr-callfab'); if (!f) return null; const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== 'hidden' && r.bottom <= innerHeight && r.width >= 56; })()`);
     check("Reject all: floating Call button still visible after the banner closes", fabAfter === true, fabAfter);
+    // Testing finding 1 (11 Dec): at the very end of the page the floating button must not cover the footer's last line.
+    const overFooter = await p.eval(`(() => { const f = document.querySelector('.sfr-callfab').getBoundingClientRect();
+      const lines = [...document.querySelectorAll('footer p, footer a, footer li')].filter((e) => e.getBoundingClientRect().height > 0);
+      const last = lines.map((e) => e.getBoundingClientRect()).sort((a, b) => b.bottom - a.bottom)[0];
+      return !!last && last.bottom > f.top && last.top < f.bottom && last.right > f.left && last.left < f.right; })()`);
+    check("End of page: floating Call button does not cover the footer's last line", overFooter === false, overFooter);
     await p.close();
   } finally {
     await browser.close();

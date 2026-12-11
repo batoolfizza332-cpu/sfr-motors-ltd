@@ -387,6 +387,8 @@ html { scroll-padding-top: 100px; }
 .sfr-callfab:hover { background: #ff9f40; color: #0d0d0d; }
 .sfr-callfab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .sfr-callfab--hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+/* Room at the very end of each page so the floating button never sits over the footer's last (legal) line. */
+body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 @keyframes sfr-callfab-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .sfr-callfab { animation: none; } }
 /* ===== Why Choose SFR Motors ===== */
@@ -2292,4 +2294,15 @@ html { scroll-padding-top: 100px; }
   .sfr-hero__btn--ghost[href^="tel:"]:hover,
   .sfr-page-hero__btn--ghost[href^="tel:"]:hover,
   .sfr-page-hero__btn--white[href^="tel:"]:hover { background: #ff9f40; border-color: #ff9f40; color: #0d0d0d; }
+}
+
+/* Owner request 11 Dec 2026: every WhatsApp button in the page content is orange too (home CTA + final sections),
+   placed last so it wins over those sections' own white/outline styles. */
+.sfr-cta__btn--ghost[href*="wa.me"],
+.sfr-final__btn--ghost[href*="wa.me"],
+.sfr-final__contact--whatsapp[href*="wa.me"] { background: #ff7f00; color: #0d0d0d; border-color: #ff7f00; }
+@media (hover: hover) {
+  .sfr-cta__btn--ghost[href*="wa.me"]:hover,
+  .sfr-final__btn--ghost[href*="wa.me"]:hover,
+  .sfr-final__contact--whatsapp[href*="wa.me"]:hover { background: #ff9f40; border-color: #ff9f40; color: #0d0d0d; }
 }
