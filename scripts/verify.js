@@ -984,8 +984,8 @@ function checkOwnerApprovedCorrections(pages) {
     if (/google\.com\/maps|maps\.google\.com/.test(stripped)) fail(check, "Page references Google Maps outside the click-to-load button/link.", `site/${file}`, "Keep the map URL only in the button's data-src and the explicit 'View ... on Google Maps' / 'Read reviews' links.");
   }
   const contact = pages["contact.html"] ? pages["contact.html"].html : "";
-  if (!/<button[^>]*data-sfr-map-load[^>]*data-src="https:\/\/maps\.google\.com\/maps\?q=Bathgate%2C\+West\+Lothian[^"]*"[^>]*>Load Google Map<\/button>/.test(contact)) {
-    fail(check, 'Contact page needs the "Load Google Map" button whose data-src is the general Bathgate, West Lothian map.', "site/contact.html", "Restore the click-to-load placeholder.");
+  if (!/<button[^>]*data-sfr-map-load[^>]*data-src="https:\/\/maps\.google\.com\/maps\?cid=8397920344570077932&amp;output=embed"[^>]*>Load Google Map<\/button>/.test(contact)) {
+    fail(check, 'Contact page needs the "Load Google Map" button whose data-src is the business listing (same CID as the footer; 14 Dec content release).', "site/contact.html", "Restore the click-to-load placeholder.");
   }
   const clickAt = mainJs.indexOf('mapButton.addEventListener("click"');
   const frameAt = mainJs.indexOf('createElement("iframe")');

@@ -75,8 +75,8 @@ function robotsAllows(txt, agent, p) {
     t(b.text === "Load Google Map" && b.role === "BUTTON" && b.hasExplain && b.textualLocation && b.fits && !b.overflow && b.grp === "group" && b.labelled, `@${w}: accessible placeholder: named button, explanation of the Google connection, textual service location, fits the layout`, b);
     if (w === 1280) await p.shot(path.join(SHOTS, "contact-map-before-1280.png"));
     if (w === 375) { await p.eval(`document.querySelector(".sfr-map").scrollIntoView({behavior:"instant"})`); await sleep(300); await p.shot(path.join(SHOTS, "contact-map-before-375.png")); }
-    const links = await p.eval(`[...document.querySelectorAll("a[href*='google.com/maps']")].map(a=>a.getAttribute("href"))`);
-    t(links.every((l) => /query=Bathgate%2C\+West\+Lothian$/.test(l)) && links.length === 1, "the only Google Maps link is the explicit 'View Bathgate area' link (general Bathgate search, no business name)", links);
+    const links = await p.eval(`[...document.querySelectorAll(".sfr-map a[href*='google.com']")].map(a=>a.getAttribute("href"))`);
+    t(links.length === 1 && links[0] === "https://maps.google.com/?cid=8397920344570077932", "the map section's only Google link is the plain 'Find us on Google Maps' listing link (same CID as the footer; 14 Dec)", links);
     await p.close();
   }
   { // keyboard activation with real Google allowed (one real embed request), then verify the result
@@ -86,7 +86,7 @@ function robotsAllows(txt, agent, p) {
     p.reset(); await p.key("Enter"); await sleep(6000);
     const a = await p.eval(`({iframes:[...document.querySelectorAll("iframe")].map(f=>({src:f.src,title:f.title})),active:document.activeElement.tagName,buttons:document.querySelectorAll("[data-sfr-map-load]").length,box:document.querySelector("[data-sfr-map]").getBoundingClientRect().height})`);
     t(/^outline-style|solid|auto/.test(ring.outline) || ring.fv, "the Load button shows a visible keyboard focus indicator", ring);
-    t(a.iframes.length === 1 && a.iframes[0].src === "https://maps.google.com/maps?q=Bathgate%2C+West+Lothian&z=12&output=embed" && /service area/.test(a.iframes[0].title) && a.active === "IFRAME" && a.buttons === 0, "Enter loads the approved map exactly once (general Bathgate, West Lothian), focus moves to the titled iframe", a);
+    t(a.iframes.length === 1 && a.iframes[0].src === "https://maps.google.com/maps?cid=8397920344570077932&output=embed" && /on Google Maps/.test(a.iframes[0].title) && a.active === "IFRAME" && a.buttons === 0, "Enter loads the business-listing map exactly once, focus moves to the titled iframe", a);
     const gr = p.state.requests.filter((r) => isGoogle(r.url)).map((r) => new URL(r.url).hostname + new URL(r.url).pathname.slice(0, 22));
     t(gr.some((x) => /^maps\.google\.com/.test(x)) && !p.state.console.some((l) => /Refused to|Content Security Policy/i.test(l)), "after the click Google is contacted, with no CSP violation (frame-src origins are sufficient)", { gr: [...new Set(gr)].slice(0, 6), csp: p.state.console.filter((l) => /Refused|Content Security/i.test(l)) });
     await p.shot(path.join(SHOTS, "contact-map-after-1280.png")); await p.close();
