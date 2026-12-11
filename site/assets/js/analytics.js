@@ -278,20 +278,23 @@
       ad_storage: granted ? "granted" : "denied",
       ad_user_data: granted ? "granted" : "denied"
     });
-    if (granted) installCallTracking();
+    if (granted) signalAdsGranted();
   }
 
-  // Google Ads "website call conversion tracking" (owner request, 2026-09-29): swaps the
-  // displayed phone number for a Google forwarding number so Google can count answered
-  // calls to it as conversions. Conversion "Call (0131 202 0289)",
-  // AW-16776239836/l76yCKqPuYkdENy1xL8-. Only called from applyAdsConsent(true) above, so it
-  // stays behind the "Advertising / Google Ads" consent category and never runs on a
-  // non-production host.
-  var callTrackingInstalled = false;
-  function installCallTracking() {
-    if (callTrackingInstalled) return;
-    callTrackingInstalled = true;
-    window.gtag("config", "AW-16776239836/l76yCKqPuYkdENy1xL8-", { phone_conversion_number: "0131 202 0289" });
+  // Google Ads "website call conversion tracking" (conversion "Call (0131 202 0289)",
+  // AW-16776239836/l76yCKqPuYkdENy1xL8-) lives in ONE place only: the "Google Forwarding" call tag in
+  // GTM-WZ6S5SHX, which requires ad_storage consent. That tag swaps the displayed number for a Google
+  // forwarding number. GTM cannot see a consent change by itself, so once Advertising is granted (on
+  // this page or remembered from before) we push one custom event; the GTM tag uses it as a trigger
+  // ("Once per page") so the swap happens on the same page. Pushed AFTER the consent update above, so
+  // GTM evaluates the tag with ad_storage already granted. Never pushed without Advertising consent or
+  // on a non-production host. (Until Dec 2026 a second copy ran here via gtag "config" with
+  // phone_conversion_number; it never worked without Analytics consent and is removed - PPC/testing 7 Dec.)
+  var adsGrantedSignalled = false;
+  function signalAdsGranted() {
+    if (adsGrantedSignalled) return;
+    adsGrantedSignalled = true;
+    window.dataLayer.push({ event: "sfr_consent_ads_granted" });
   }
 
   // ---------------------------------------------------------------------
