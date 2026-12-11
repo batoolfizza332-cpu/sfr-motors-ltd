@@ -106,7 +106,10 @@ function robotsAllows(txt, agent, p) {
   const fbHrefs = (h) => h.match(/href="https?:\/\/(?:www\.)?facebook\.com[^"]*"/g) || [];
   const fbLink = `<a href="${FB_URL}" target="_blank" rel="noopener" aria-label="SFR Motors Ltd on Facebook"`;
   t(all.every(([, h]) => fbHrefs(h).length === 1 && fbHrefs(h)[0] === `href="${FB_URL}"` && h.includes(fbLink)), `build: exactly one Facebook link (${FB_URL}, new tab, noopener, labelled) in each of ${htmls.length} pages`);
-  t(all.every(([, h]) => !/instagram\.com|twitter\.com|tiktok\.com|linkedin\.com|connect\.facebook\.net|fbevents|fb-root|facebook\.com\/plugins|on Instagram/i.test(h)), "build: no other social links and no Facebook script, SDK, pixel or embed");
+  // SEO decision 10 Dec 2026 (14 Dec release): Instagram, X and Nextdoor appear ONLY as home-page schema sameAs (not visible links).
+  const noLd = (h) => h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  t(all.every(([, h]) => !/instagram\.com|twitter\.com|x\.com\/|nextdoor\.|tiktok\.com|linkedin\.com|connect\.facebook\.net|fbevents|fb-root|facebook\.com\/plugins|on Instagram/i.test(noLd(h))), "build: no other social links and no Facebook script, SDK, pixel or embed");
+  t(all.every(([f, h]) => f === "index.html" || !/instagram\.com|x\.com\/tyrefittersfr|nextdoor\./i.test(h)), "build: Instagram / X / Nextdoor appear only in the home-page schema sameAs");
   t(all.every(([, h]) => !/fonts\.googleapis|fonts\.gstatic/.test(h)), "build: no Google Fonts reference in any page");
   t(all.every(([f, h]) => /<p class="sfr-footer__legal">SFR Motors Ltd\. Registered in England and Wales, company number 15819240\.<\/p>/.test(h) && !/beverl(e)?y|edgware|HA8\s?5NH/i.test(h)), `build: company name/number line present and the London registered-office address absent on all ${htmls.length} pages`);
   // Owner decision 2026-10-04: no self-published aggregateRating (Google shows stars from the Business Profile).
