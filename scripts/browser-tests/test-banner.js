@@ -18,10 +18,10 @@ const SIZES = [[360, 640], [375, 667], [360, 740], [390, 844], [412, 915]];
 const PAGES = ["/", "/mobile-tyre-fitting/", "/mobile-tyre-repair/", "/mobile-tyre-fitting-edinburgh/", "/mobile-tyre-fitting-bathgate/", "/mobile-tyre-fitting-livingston/", "/mobile-tyre-replacement.html"];
 const MAX_BANNER = 120;
 
-// The 25 Oct known limitation (home page WhatsApp at 360x740) is fixed by the short-screen rule; nothing is known-failing.
-// Pre-existing, found 2 Dec 2026 when the Call-bar check was added: the home hero WhatsApp button sits partly under the
-// fixed Call bar at 360x640. Home first screen is on PPC hold until ~10 Dec; fix it then and remove this entry.
-const KNOWN = new Set(["360x640 /: WhatsApp button visible without scrolling"]);
+// Owner request 11 Dec 2026: the full-width bottom "Call Now" bar is replaced by a small floating square Call button
+// (bottom-right corner, every screen size), the cookie banner sits at the bottom, and the hero WhatsApp button is the
+// same orange as the Call button. Nothing is known-failing.
+const KNOWN = new Set();
 let failed = 0;
 const check = (name, ok, detail) => {
   const known = KNOWN.has(name);
@@ -48,10 +48,10 @@ const MEASURE = `(() => {
     const r = el.getBoundingClientRect();
     if (r.top < 0 || r.bottom > vh) return 'below-fold';
     if (b && r.bottom > b.top && r.top < b.bottom) return 'covered';
-    // The fixed bottom Call bar (main.js adds .sfr-callbar on phones) must not hide the hero buttons either.
-    const bar = document.querySelector('.sfr-callbar');
-    const cb = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
-    if (cb && cb.height > 0 && r.bottom > cb.top && r.top < cb.bottom) return 'under-callbar';
+    // The floating Call button (main.js adds .sfr-callfab) must not hide the hero buttons either.
+    const fab = document.querySelector('.sfr-callfab');
+    const fb = fab && getComputedStyle(fab).display !== 'none' && getComputedStyle(fab).visibility !== 'hidden' ? fab.getBoundingClientRect() : null;
+    if (fb && fb.height > 0 && r.bottom > fb.top && r.top < fb.bottom && r.right > fb.left && r.left < fb.right) return 'under-callfab';
     return 'visible';
   };
   const btn = (cls) => { const e = card && card.querySelector(cls); if (!e) return null; const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.top >= 0 && r.bottom <= vh }; };
@@ -66,6 +66,15 @@ const MEASURE = `(() => {
     privacy: !!(card && card.querySelector('a[href*="privacy"]')),
     textPx: textEl ? parseFloat(getComputedStyle(textEl).fontSize) : 0,
     hscroll: document.documentElement.scrollWidth > innerWidth,
+    // Banner placement: at the bottom of the screen (owner request 11 Dec), not over the header.
+    bannerAtBottom: b ? Math.abs(vh - b.bottom) <= 24 : false,
+    oldBar: !!document.querySelector('.sfr-callbar'),
+    fab: (() => { const f = document.querySelector('.sfr-callfab'); if (!f) return null; const r = f.getBoundingClientRect();
+      return { w: Math.round(r.width), h: Math.round(r.height), right: Math.round(innerWidth - r.right), bottom: Math.round(vh - r.bottom),
+        tel: f.getAttribute('href'), label: f.getAttribute('aria-label') || '', pos: getComputedStyle(f).position,
+        shown: getComputedStyle(f).visibility !== 'hidden' }; })(),
+    waBg: (() => { const a = first("a[href*='wa.me']"); return a ? getComputedStyle(a).backgroundColor : null; })(),
+    callBg: (() => { const a = first("a[href^='tel:']"); return a ? getComputedStyle(a).backgroundColor : null; })(),
   };
 })()`;
 
@@ -88,6 +97,19 @@ const MEASURE = `(() => {
         check(`${tag}: Choose (>=44px) and the Privacy Policy link kept`, m.choose && m.choose.h >= 44 && m.choose.visible && m.privacy, { choose: m.choose, privacy: m.privacy });
         check(`${tag}: banner text at least 14px`, m.textPx >= 14, m.textPx);
         check(`${tag}: no sideways scroll`, !m.hscroll);
+        // Short phones keep the banner at the top (17 Nov PPC rule) so it never covers the hero buttons; taller ones: bottom.
+        if (!(width <= 600 && height <= 760)) check(`${tag}: cookie banner sits at the bottom of the screen`, m.bannerAtBottom);
+        check(`${tag}: old full-width Call bar is gone`, !m.oldBar);
+        check(`${tag}: floating Call button fixed in the bottom-right corner, at least 56x56, dials the business`,
+          m.fab && m.fab.pos === "fixed" && m.fab.w >= 56 && m.fab.h >= 56 && m.fab.w <= 72 && m.fab.right >= 8 && m.fab.right <= 24 &&
+          m.fab.tel === "tel:+441312020289" && /0131 202 0289/.test(m.fab.label), m.fab);
+        // On the first screen the hero buttons are visible, so the floating button steps aside; after scrolling it shows.
+        check(`${tag}: floating Call button hidden while the hero buttons are on screen`, m.fab && m.fab.shown === false, m.fab);
+        await p.eval(`window.scrollTo(0, document.documentElement.scrollHeight)`);
+        await sleep(250);
+        const fabShown = await p.eval(`(() => { const f = document.querySelector('.sfr-callfab'); const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== 'hidden' && r.bottom <= innerHeight && r.top >= 0; })()`);
+        check(`${tag}: floating Call button visible after scrolling down`, fabShown === true, fabShown);
+        check(`${tag}: hero WhatsApp and Call buttons are the same orange`, m.waBg && m.waBg === m.callBg && m.waBg === "rgb(255, 127, 0)", { wa: m.waBg, call: m.callBg });
         await p.close();
       }
     }
@@ -102,6 +124,10 @@ const MEASURE = `(() => {
     check("Reject all: no _ga cookie", !cookies.some((c) => /^_ga/.test(c.name)), cookies.map((c) => c.name));
     await p.goto(HOST + "/mobile-tyre-fitting/");
     check("Reject all: banner does not come back on the next page", await p.eval(`!document.querySelector('#sfr-consent .sfr-consent__card')`));
+    await p.eval(`window.scrollTo(0, document.documentElement.scrollHeight)`);
+    await sleep(250);
+    const fabAfter = await p.eval(`(() => { const f = document.querySelector('.sfr-callfab'); if (!f) return null; const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== 'hidden' && r.bottom <= innerHeight && r.width >= 56; })()`);
+    check("Reject all: floating Call button still visible after the banner closes", fabAfter === true, fabAfter);
     await p.close();
   } finally {
     await browser.close();

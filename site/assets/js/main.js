@@ -48,15 +48,25 @@
     });
   }
 
-  // ---- Mobile "Call Now" bar ----
-  // Cloned from the header call button so the number is only ever written in one place; CSS shows it on phones only.
+  // ---- Floating "Call" button (owner request 11 Dec 2026; replaces the full-width bottom Call bar) ----
+  // Cloned from the header call button so the number is only ever written in one place (the aria-label keeps the full
+  // "Call Now 0131 202 0289"); a small square in the bottom-right corner on every screen size.
   var headerCall = document.querySelector("a.sfr-header__call");
   if (headerCall) {
-    var callBar = headerCall.cloneNode(true);
-    callBar.className = "sfr-callbar";
-    callBar.removeAttribute("id");
-    document.body.appendChild(callBar);
-    document.body.classList.add("sfr-has-callbar");
+    var callFab = headerCall.cloneNode(true);
+    callFab.className = "sfr-callfab";
+    callFab.removeAttribute("id");
+    var callFabText = callFab.querySelector("span");
+    if (callFabText) callFabText.textContent = "Call";
+    document.body.appendChild(callFab);
+    // While the hero Call / WhatsApp buttons are on screen the floating button steps aside (it would sit on top of them on
+    // short phones); it appears as soon as they scroll away, so calling is always one tap away.
+    var heroActions = document.querySelector("main .sfr-hero__actions, main .sfr-page-hero__actions");
+    if (heroActions && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        callFab.classList.toggle("sfr-callfab--hidden", entries[0].isIntersecting);
+      }).observe(heroActions);
+    }
   }
 
   // ---- Quote / contact form ----
