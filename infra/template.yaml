@@ -145,12 +145,12 @@ Resources:
             # exact origin here, do not widen with a wildcard.
             ContentSecurityPolicy: >-
               default-src 'self';
-              script-src 'self' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.gstatic.com;
+              script-src 'self' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.gstatic.com https://www.googleadservices.com https://www.google.com;
               style-src 'self';
               font-src 'self';
-              img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.googletagmanager.com;
+              img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.uk;
               connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.uk;
-              frame-src https://maps.google.com https://www.google.com;
+              frame-src https://maps.google.com https://www.google.com https://www.googletagmanager.com;
               object-src 'none';
               base-uri 'self';
               form-action 'self';
