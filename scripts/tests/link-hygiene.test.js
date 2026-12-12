@@ -2,7 +2,7 @@
 // 1. service-card links carry descriptive visible text (Lighthouse "link-text"), not a bare "Learn More";
 //    (Repointing links to /mobile-tyre-puncture-repair/ stays with its 15 Dec 301, so the page is never orphaned.)
 // 2. four kept pages that only the blog index linked to get one in-context link each;
-// 3. sitemap lastmod 2026-12-14 only on pages whose content changed in this release.
+// 3. sitemap lastmod 2026-12-13 only on pages whose content changed in this release.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -33,9 +33,9 @@ test("each formerly weakly linked page gets its new in-context link", () => {
   for (const [from, to] of Object.entries(links)) assert.ok(read(from).includes(`href="${to}"`), `${from} -> ${to}`);
 });
 
-test("sitemap lastmod 2026-12-14 only on the 21 pages changed in this release", () => {
+test("sitemap lastmod 2026-12-13 only on the 21 pages changed in this release", () => {
   const sm = read("sitemap.xml");
-  const changed = [...sm.matchAll(/<loc>https:\/\/sfrmotors\.co\.uk([^<]*)<\/loc>\s*<lastmod>2026-12-14<\/lastmod>/g)].map((m) => m[1]).sort();
+  const changed = [...sm.matchAll(/<loc>https:\/\/sfrmotors\.co\.uk([^<]*)<\/loc>\s*<lastmod>2026-12-13<\/lastmod>/g)].map((m) => m[1]).sort();
   assert.equal(changed.length, 21);
   for (const u of ["/", "/mobile-tyre-fitting-bathgate/", "/tyre-pressure-monitoring-system/", "/mobile-tyre-repair/", "/tyre-lifespan/"]) assert.ok(changed.includes(u), u);
   assert.ok(!changed.includes("/mobile-tyre-puncture-repair/"));
