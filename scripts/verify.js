@@ -815,6 +815,14 @@ function checkConsentAndAnalytics(pages) {
       ["img-src", "https://www.googletagmanager.com"],
       ["frame-src", "https://maps.google.com"],
       ["frame-src", "https://www.google.com"],
+      // 2026-12-11 (testing-approved draft): Google's CSP guide for Ads conversion tags — needed so the
+      // "Calls from a website" number lookup and Ads pixels are not blocked.
+      ["script-src", "https://www.googleadservices.com"],
+      ["script-src", "https://www.google.com"],
+      ["img-src", "https://pagead2.googlesyndication.com"],
+      ["img-src", "https://www.google.com"],
+      ["img-src", "https://www.google.co.uk"],
+      ["frame-src", "https://www.googletagmanager.com"],
     ]) {
       if (!has(dir, origin)) fail(check, `CSP ${dir} is missing ${origin}.`, "infra/template.yaml", `Add ${origin} to ${dir}.`);
     }
