@@ -16,7 +16,7 @@ const SITE = path.join(__dirname, "..", "..", "site");
 const PAGES = {
   "mobile-tyre-fitting-edinburgh.html": { h1: "Mobile Tyre Fitting Edinburgh", title: null },
   "mobile-tyre-fitting.html": { h1: "Mobile Tyre Fitting &mdash; We Come To You", title: null },
-  "mobile-tyre-fitting-bathgate.html": { h1: "Mobile Tyres Bathgate", title: null },
+  "mobile-tyre-fitting-bathgate.html": { h1: "Mobile Tyre Fitting Bathgate", title: "Mobile Tyre Fitting Bathgate | 24/7 Tyres | SFR Motors" }, // changed 14 Dec (PPC item 3 + SEO),
   "mobile-tyre-fitting-livingston.html": { h1: "Mobile Tyre Fitting Livingston", title: null },
   "mobile-tyre-repair.html": { h1: "Mobile Tyre Repair, At Your Location", title: "Mobile Tyre Repair | SFR Motors Ltd" },
 };

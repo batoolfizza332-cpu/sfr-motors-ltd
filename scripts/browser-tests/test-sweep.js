@@ -88,7 +88,7 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[
   const iframeSrc = await page.eval('(document.querySelector("iframe") || {}).src');
   const cspErrs = page.state.console.filter((l) => /Refused to (frame|connect|load|apply)|Content Security Policy/i.test(l));
   console.log("MAP after click: frame requests:", frames, "| iframe src:", iframeSrc, "| CSP violations:", cspErrs.length ? cspErrs : "none");
-  if (!frames.length || !/^https:\/\/maps\.google\.com\/maps\?q=Bathgate/.test(iframeSrc || "") || cspErrs.length) fail("Google Map did not load after the click, or the production CSP blocked it");
+  if (!frames.length || !/^https:\/\/maps\.google\.com\/maps\?cid=8397920344570077932&output=embed$/.test(iframeSrc || "") || cspErrs.length) fail("Google Map did not load after the click, or the production CSP blocked it");
   await page.close();
 
   await browser.close();

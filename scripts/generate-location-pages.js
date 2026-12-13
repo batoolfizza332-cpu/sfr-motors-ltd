@@ -117,7 +117,9 @@ function render(t, base) {
   const sec = townSections(base, t);
   if (typeof t.heroText !== "string" || !t.heroText) throw new Error(`${t.slug}: data field "heroText" missing`);
   const url = `${DOMAIN}/mobile-tyre-fitting-${t.slug}/`;
-  const title = `24/7 Mobile Tyre Fitting ${t.town}, West Lothian | SFR Motors Ltd`;
+  // Titles over 60 characters drop ", West Lothian" (Master SEO request 3 Dec 2026) so Google shows them in full.
+  const fullTitle = `24/7 Mobile Tyre Fitting ${t.town}, West Lothian | SFR Motors Ltd`;
+  const title = fullTitle.length > 60 ? `24/7 Mobile Tyre Fitting ${t.town} | SFR Motors Ltd` : fullTitle;
   const json = (o) => JSON.stringify(o, null, 2);
   const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: `${DOMAIN}/` },
