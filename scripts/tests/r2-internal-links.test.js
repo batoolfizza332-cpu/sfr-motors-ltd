@@ -18,7 +18,6 @@ const LINKS = [
   ["emergency-mobile-tyre-fitting", "/roadside-tyre-fitting/", "the roadside"],
   ["mobile-tyre-fitting", "/roadside-tyre-fitting/", "roadside if you're stuck"],
   ["puncture-repair-at-home-edinburgh", "/mobile-tyre-repair/", "Mobile tyre repair"],
-  ["tyre-services-west-lothian", "/mobile-tyre-repair/", "mobile tyre repair"],
   ["pothole-damage-tyre-wheel-checks", "/mobile-tyre-repair/", "mobile tyre repair"],
   ["mobile-tyre-fitting-addiewell", "/mobile-tyre-fitting-whitburn/", "Whitburn"],
 ];

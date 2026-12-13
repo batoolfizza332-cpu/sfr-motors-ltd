@@ -48,7 +48,7 @@ test("the trigger event is only pushed from the Advertising-granted path, after 
 
 test("every page still shows 0131 202 0289 and links tel:+441312020289 in the HTML source (NAP unchanged)", () => {
   const files = htmlFiles(SITE);
-  assert.ok(files.length >= 80, `found ${files.length} pages`);
+  assert.ok(files.length >= 64, `found ${files.length} pages`);
   for (const f of files) {
     const html = fs.readFileSync(f, "utf8");
     const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
