@@ -59,7 +59,7 @@ test("every PostalAddress in schema equals the visible address (street, town, po
       assert.ok(html.includes(ADDR), `${f}: schema address is also visible on the page`);
     }
   }
-  assert.ok(n >= 38, `checked ${n} schema addresses`);
+  assert.ok(n >= 37, `checked ${n} schema addresses`);
 });
 
 test("schema main telephone is the landline; no rating or review schema anywhere", () => {

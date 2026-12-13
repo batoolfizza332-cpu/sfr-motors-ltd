@@ -112,7 +112,7 @@ test("every pilot page is routed, listed in the sitemap once, and links only to 
       if (/^\/assets\//.test(href) || href === "/") continue;
       const p = href.replace(/^\//, "");
       const candidates = [p, p.replace(/\/$/, ".html"), p.replace(/\/$/, "") + ".html"];
-      const alias = { "broxburn/": "broxburn.html", "mobile-tyre-puncture-repair/": "mobile-puncture-repair.html", "about-us/": "about.html", "contact-us/": "contact.html", "privacy-policy/": "privacy.html" };
+      const alias = { "broxburn/": "broxburn.html", "about-us/": "about.html", "contact-us/": "contact.html", "privacy-policy/": "privacy.html" };
       const ok = candidates.some((c) => fs.existsSync(path.join(SITE, c))) || alias[p] || /^(24-7-mobile-tyre-replacement|mobile-locking-wheel-nut-removal|van-tyre-replacement-services|trade-fleet-tyre-services|mobile-trailer-and-caravan-tyre-fitting|tyre-pressure-monitoring-system)\/$/.test(p);
       assert.ok(ok, `${file}: link ${href} has no page`);
     }

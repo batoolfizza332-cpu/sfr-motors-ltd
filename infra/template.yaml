@@ -240,6 +240,11 @@ Resources:
   #   site's existing page are substantively the same content, so
   #   reused rather than published as a near-duplicate second page);
   #   /mobile-puncture-repair.html -> 301 -> /mobile-tyre-puncture-repair/;
+  #   2026-12-14 (site clean-up batch 1, owner approved 10 Dec; testing gate): /mobile-tyre-puncture-repair/,
+  #   /mobile-puncture-repair.html and /mobile-puncture-repair/ -> 301 -> /mobile-tyre-repair/ (same topic; the
+  #   3 useful FAQs were moved there on 13 Dec). Chains repointed to the same target. Old WordPress paths
+  #   /mobile-tyre-change -> /24-7-mobile-tyre-replacement/ and /mobile-tyre-fitting-3 -> /mobile-tyre-fitting/.
+  #   (History below.)
   #   /mobile-puncture-repair/ -> 301 (never actually live as a
   #   clean-URL rewrite on this branch, redirected defensively in
   #   case of external links) -> /mobile-tyre-puncture-repair/;
@@ -440,6 +445,10 @@ Resources:
   #   canonical for these four only, unlike every other mobile-tyre-fitting-<town> page); the old
   #   legacy '/mobile-tyre-fitting' -> '/mobile-tyre-fitting.html' redirect is removed, and the
   #   general '/<file>.html -> 301 -> /<slug>/' rule (below) now covers all four in one hop.
+  # Function code notes (moved out of the code 14 Dec for the 10 KB limit): `special` = pretty-path pages served
+  # from a differently named file (slug -> file, no .html); `same` = pretty-path pages whose file equals the slug;
+  # `legacy` = old URLs (with or without a trailing slash) -> 301 target; /index.html -> /; /<file>.html -> 301 ->
+  # /<slug>/ (the pretty path is the one primary URL); www -> apex in one hop, keeping the remapped path and query.
   LegacyRedirectFunction:
     Type: AWS::CloudFront::Function
     Properties:
@@ -455,12 +464,10 @@ Resources:
             var host = request.headers.host ? request.headers.host.value : '';
             var has = Object.prototype.hasOwnProperty;
 
-            // Pretty-path pages served from a differently named file: public slug -> file (no .html)
             var special = {
                 '24-7-mobile-tyre-replacement': 'emergency-tyre-change', 'about-us': 'about', 'contact-us': 'contact', 'mobile-trailer-and-caravan-tyre-fitting': 'caravan-trailer-tyre-fitting',
-                'mobile-tyre-puncture-repair': 'mobile-puncture-repair', 'tyre-pressure-monitoring-system': 'tpms-services', 'van-tyre-replacement-services': 'van-tyre-replacement', 'mobile-tyre-fitting-in-addiewell': 'mobile-tyre-fitting-addiewell'
+                'tyre-pressure-monitoring-system': 'tpms-services', 'van-tyre-replacement-services': 'van-tyre-replacement', 'mobile-tyre-fitting-in-addiewell': 'mobile-tyre-fitting-addiewell'
             };
-            // Pretty-path pages whose file name equals the slug
             var same = (
                 'broxburn how-much-does-mobile-tyre-fitting-cost ' +
                 '7-warning-signs-your-tyres-need-immediate-professional-attention blog ' +
@@ -497,14 +504,13 @@ Resources:
                 'mobile-tyre-fitting mobile-tyre-fitting-armadale mobile-tyre-fitting-kirkliston mobile-tyre-fitting-blackburn ' +
                 'pothole-damage-tyre-wheel-checks puncture-repair-at-home-edinburgh mobile-tyre-fitting-uphall mobile-tyre-fitting-east-calder mobile-tyre-fitting-mid-calder mobile-tyre-fitting-winchburgh'
             ).split(' ');
-            // Legacy WordPress URLs (matched with or without a trailing slash) -> 301 destination
             var legacy = {
-                '/locking-wheel-nut-removal-bathgate': '/mobile-locking-wheel-nut-removal/', '/24-7-mobile-tyre-replacement-in-edinburgh': '/mobile-tyre-fitting-edinburgh/', '/emergency-tyre-fitter-edinburgh-falkirk': '/24-7-mobile-tyre-replacement/', '/caravan-trailer-tyre-fitting': '/mobile-trailer-and-caravan-tyre-fitting/', '/mobile-puncture-repair': '/mobile-tyre-puncture-repair/', '/tpms-services': '/tyre-pressure-monitoring-system/', '/van-tyre-replacement': '/van-tyre-replacement-services/', '/why-professional-mobile-tyre-services-are-information-to-all-drivers': '/why-professional-mobile-tyre-services-are-essential-for-modern-drivers/',
+                '/locking-wheel-nut-removal-bathgate': '/mobile-locking-wheel-nut-removal/', '/24-7-mobile-tyre-replacement-in-edinburgh': '/mobile-tyre-fitting-edinburgh/', '/emergency-tyre-fitter-edinburgh-falkirk': '/24-7-mobile-tyre-replacement/', '/caravan-trailer-tyre-fitting': '/mobile-trailer-and-caravan-tyre-fitting/', '/mobile-puncture-repair': '/mobile-tyre-repair/', '/mobile-puncture-repair.html': '/mobile-tyre-repair/', '/mobile-tyre-puncture-repair': '/mobile-tyre-repair/', '/mobile-tyre-change': '/24-7-mobile-tyre-replacement/', '/mobile-tyre-fitting-3': '/mobile-tyre-fitting/', '/tpms-services': '/tyre-pressure-monitoring-system/', '/van-tyre-replacement': '/van-tyre-replacement-services/', '/why-professional-mobile-tyre-services-are-information-to-all-drivers': '/why-professional-mobile-tyre-services-are-essential-for-modern-drivers/',
                 '/tyre-puncture-repair-near-me-west-lothian': '/mobile-tyre-repair-edinburgh-west-lothian/', '/tyres-bathgate-guide': '/van-tyre-replacement-services/', '/expert-locking-wheel-nut-removal': '/mobile-locking-wheel-nut-removal/', '/tyre-replacement-call-out-bathgate': '/mobile-tyre-fitting-bathgate/', '/best-emergency-locking-wheel-nut-removal-in-west-lothian': '/mobile-locking-wheel-nut-removal/', '/locking-wheel-nut-removal': '/mobile-locking-wheel-nut-removal/', '/locking-wheel-nut-removal.html': '/mobile-locking-wheel-nut-removal/', '/mobile-tyre-fitting-fauldhouse': '/mobile-tyre-fitting-whitburn/',
-                '/best-mobile-tyre-fitter-west-lothian': '/mobile-tyre-fitting-west-lothian/', '/mobile-tyre-fitting-bathgate-questions': '/mobile-tyre-fitting-bathgate/', '/tyre-lifespan-mobile-tyre-repair-guide': '/tyre-lifespan/', '/behind-the-scenes-what-tools-do-mobile-tyre-fitters-really-use': '/what-tools-do-mobile-tyre-fitters-use/', '/mobile-tyre-fitting-broxburn.html': '/broxburn/', '/24-7-mobile-tire-replacement': '/24-7-mobile-tyre-replacement/', '/mobile-tyre-fitting-Wishaw': '/mobile-tyre-fitting-wishaw/', '/spare-wheel-delete-why-new-cars-dont-have-them-and-what-the-data-says-about-repair-kits': '/mobile-tyre-puncture-repair/',
-                '/tyre-puncture-repair-vs-replacement-when-should-you-fix-or-replace': '/mobile-tyre-puncture-repair/', '/about': '/about-us/', '/cookie-policy': '/privacy-policy/', '/sfr-mobile-tyre-fitting-livingston': '/mobile-tyre-fitting-livingston/', '/how-mobile-tyre-repair-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/', '/blog/how-mobile-tyre-fitting-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/', '/mobile-tyre-fitting-livingston-sfr-motors-ltds-premium-at-home-service': '/mobile-tyre-fitting-livingston/', '/mobile-tyre-fitting-bathgate-convenient-tyre-solutions-at-your-doorstep': '/mobile-tyre-fitting-bathgate/',
+                '/best-mobile-tyre-fitter-west-lothian': '/mobile-tyre-fitting-west-lothian/', '/mobile-tyre-fitting-bathgate-questions': '/mobile-tyre-fitting-bathgate/', '/tyre-lifespan-mobile-tyre-repair-guide': '/tyre-lifespan/', '/behind-the-scenes-what-tools-do-mobile-tyre-fitters-really-use': '/what-tools-do-mobile-tyre-fitters-use/', '/mobile-tyre-fitting-broxburn.html': '/broxburn/', '/24-7-mobile-tire-replacement': '/24-7-mobile-tyre-replacement/', '/mobile-tyre-fitting-Wishaw': '/mobile-tyre-fitting-wishaw/', '/spare-wheel-delete-why-new-cars-dont-have-them-and-what-the-data-says-about-repair-kits': '/mobile-tyre-repair/',
+                '/tyre-puncture-repair-vs-replacement-when-should-you-fix-or-replace': '/mobile-tyre-repair/', '/about': '/about-us/', '/cookie-policy': '/privacy-policy/', '/sfr-mobile-tyre-fitting-livingston': '/mobile-tyre-fitting-livingston/', '/how-mobile-tyre-repair-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/', '/blog/how-mobile-tyre-fitting-in-livingston-saves-time-and-improves-road-safety': '/mobile-tyre-fitting-livingston/', '/mobile-tyre-fitting-livingston-sfr-motors-ltds-premium-at-home-service': '/mobile-tyre-fitting-livingston/', '/mobile-tyre-fitting-bathgate-convenient-tyre-solutions-at-your-doorstep': '/mobile-tyre-fitting-bathgate/',
                 '/what-is-mobile-tyre-fittings': '/what-is-mobile-tyre-fitting/', '/what-to-expect-from-a-same-day-mobile-car-repair-service': '/mobile-tyre-fitting/', '/motors-tire-pressure-off-road': '/tyre-pressure-monitoring-system/', '/blog/category/uncategorized': '/blog/', '/best-mobile-tyre-fitters-bathgate': '/mobile-tyre-fitting-bathgate/', '/best-mobile-tyre-fitting-livingston': '/mobile-tyre-fitting-livingston/', '/on-demand-mobile-tire-fitting': '/emergency-mobile-tyre-fitting/', '/spare-wheel-change-services': '/24-7-mobile-tyre-replacement/',
-                '/spare-wheel-change': '/24-7-mobile-tyre-replacement/', '/tyre-puncture-repair': '/mobile-tyre-puncture-repair/', '/trade-fleet-tyres': '/trade-fleet-tyre-services/', '/mobile-tyre-replacement': '/mobile-tyre-replacement.html', '/2025/07/15/motorcycle-tire-pressure-off-road': '/blog/'
+                '/spare-wheel-change': '/24-7-mobile-tyre-replacement/', '/tyre-puncture-repair': '/mobile-tyre-repair/', '/trade-fleet-tyres': '/trade-fleet-tyre-services/', '/mobile-tyre-replacement': '/mobile-tyre-replacement.html', '/2025/07/15/motorcycle-tire-pressure-off-road': '/blog/'
             };
 
             var bare = uri.length > 1 && uri.charAt(uri.length - 1) === '/' ? uri.slice(0, -1) : uri;
@@ -515,10 +521,8 @@ Resources:
             if (has.call(legacy, bare)) {
                 target = legacy[bare];
             } else if (uri === '/index.html') {
-                // the Home page has one URL: /
                 target = '/';
             } else if (uri.slice(-5) === '.html') {
-                // /<file>.html -> 301 -> /<slug>/ (the pretty path is the one primary URL)
                 var base = uri.slice(1, -5);
                 for (var s in special) {
                     if (has.call(special, s) && special[s] === base) target = '/' + s + '/';
@@ -531,7 +535,6 @@ Resources:
             }
 
             if (host.indexOf('www.') === 0) {
-                // www -> apex in a single hop, keeping the path (already remapped if legacy) and query string
                 var qs = '';
                 for (var k in request.querystring) {
                     var v = request.querystring[k];
