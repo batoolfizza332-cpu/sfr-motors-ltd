@@ -1,6 +1,6 @@
 // PPC LP audit items 3, 5, 6 and 7 (owner yes 13 Dec; built for Wed 16 Dec). The Ads landing heroes get:
 // - a price-agreed line and the exact NAP address below the buttons
-// - the 40–60 sub-line and the rating line where they were missing (Whitburn stays without a rating, 10 Dec)
+// - the 40–60 sub-line where it was missing; NO new rating lines (10 Dec owner rule, PPC 14 Dec)
 // - "Call 0131 202 0289" on the Call button
 // The Call button must stay inside the first 640 px on phones (browser check in the PRERELEASE).
 "use strict";
@@ -24,7 +24,9 @@ for (const f of [...town, ...gen]) {
     assert.equal((t.match(/40–60/g) || []).length, 1, "40–60 once per hero");
     const call = h.match(/href="tel:\+441312020289">([\s\S]*?)<\/a>/)[1];
     assert.equal(text(call), "Call 0131 202 0289");
-    assert.equal((t.match(/Rated 4\.9 on Google/g) || []).length, f === "mobile-tyre-fitting-whitburn" ? 0 : 1);
+    // 10 Dec owner rule (via PPC 14 Dec): no NEW star numbers. Only the 4 heroes live since 6 Dec keep their rating line.
+    const keeps = ["mobile-tyre-fitting-edinburgh", "mobile-tyre-fitting-bathgate", "mobile-tyre-fitting-livingston", "mobile-tyre-fitting", "mobile-tyre-repair"].includes(f);
+    assert.equal((t.match(/Rated 4\.9 on Google/g) || []).length, keeps ? 1 : 0);
     assert.doesNotMatch(t, /£\s?\d|20–30|1,?000 reviews|\d{3,} reviews/);
     if (gen.includes(f)) assert.match(t, /Serving Edinburgh, Livingston & West Lothian/);
     // the assurance line sits after the buttons, so Call keeps its place on the first screen
