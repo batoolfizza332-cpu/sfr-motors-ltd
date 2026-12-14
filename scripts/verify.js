@@ -47,7 +47,6 @@ const CANONICAL_URL_OVERRIDES = {
   "contact.html": "contact-us/",
   "broxburn.html": "broxburn/",
   "caravan-trailer-tyre-fitting.html": "mobile-trailer-and-caravan-tyre-fitting/",
-  "mobile-puncture-repair.html": "mobile-tyre-puncture-repair/",
   "tpms-services.html": "tyre-pressure-monitoring-system/",
   "van-tyre-replacement.html": "van-tyre-replacement-services/",
   "how-much-does-mobile-tyre-fitting-cost.html": "how-much-does-mobile-tyre-fitting-cost/",
