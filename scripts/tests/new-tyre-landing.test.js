@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const html = fs.readFileSync(path.join(__dirname, "..", "..", "site", "mobile-tyre-replacement.html"), "utf8");
-const hero = (html.match(/<section class="sfr-page-hero"[\s\S]*?<\/section>/) || [""])[0];
+const hero = (html.match(/<section class="sfr-page-hero[^"]*"[\s\S]*?<\/section>/) || [""])[0];
 const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&ndash;/g, "–").replace(/&rsquo;/g, "’").replace(/\s+/g, " ").trim();
 
 test("H1 is the owner-approved new-tyre wording, exactly one H1", () => {
