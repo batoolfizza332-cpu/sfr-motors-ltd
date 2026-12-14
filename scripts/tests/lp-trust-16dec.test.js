@@ -18,7 +18,7 @@ const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&mdash;/g, "—").replac
 for (const f of [...town, ...gen]) {
   test(`${f}: trust lines, 40–60 once, Call shows the number`, () => {
     const h = heroOf(f), t = text(h);
-    assert.match(t, /Price agreed on WhatsApp before we set off — no surprises/);
+    assert.match(t, /Price agreed by WhatsApp or text before we set off — no surprises/);
     assert.match(t, /39 S Loch Park, Bathgate EH48 2QZ/);
     assert.doesNotMatch(t, /EH48 2QZ\)|Bathgate \(EH48/);
     assert.equal((t.match(/40–60/g) || []).length, 1, "40–60 once per hero");
