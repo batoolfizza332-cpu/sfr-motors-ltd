@@ -24,7 +24,7 @@ for (const f of [...town, ...gen]) {
     assert.equal((t.match(/40–60/g) || []).length, 1, "40–60 once per hero");
     const call = h.match(/href="tel:\+441312020289">([\s\S]*?)<\/a>/)[1];
     assert.equal(text(call), "Call 0131 202 0289");
-    // 10 Dec owner rule (via PPC 14 Dec): no NEW star numbers. Only the 4 heroes live since 6 Dec keep their rating line.
+    // 10 Dec owner rule (via PPC 14 Dec): no NEW star numbers. Only the 5 heroes live since 6 Dec keep their rating line.
     const keeps = ["mobile-tyre-fitting-edinburgh", "mobile-tyre-fitting-bathgate", "mobile-tyre-fitting-livingston", "mobile-tyre-fitting", "mobile-tyre-repair"].includes(f);
     assert.equal((t.match(/Rated 4\.9 on Google/g) || []).length, keeps ? 1 : 0);
     assert.doesNotMatch(t, /£\s?\d|20–30|1,?000 reviews|\d{3,} reviews/);
