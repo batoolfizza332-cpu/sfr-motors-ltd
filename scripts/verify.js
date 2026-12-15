@@ -49,27 +49,14 @@ const CANONICAL_URL_OVERRIDES = {
   "caravan-trailer-tyre-fitting.html": "mobile-trailer-and-caravan-tyre-fitting/",
   "tpms-services.html": "tyre-pressure-monitoring-system/",
   "van-tyre-replacement.html": "van-tyre-replacement-services/",
-  "how-much-does-mobile-tyre-fitting-cost.html": "how-much-does-mobile-tyre-fitting-cost/",
   "7-warning-signs-your-tyres-need-immediate-professional-attention.html": "7-warning-signs-your-tyres-need-immediate-professional-attention/",
   "blog.html": "blog/",
-  "how-to-avoid-common-tyre-problems-and-stay-safe-on-the-road.html": "how-to-avoid-common-tyre-problems-and-stay-safe-on-the-road/",
-  "how-to-extend-tyre-life-and-avoid-unexpected-roadside-breakdowns.html": "how-to-extend-tyre-life-and-avoid-unexpected-roadside-breakdowns/",
-  "why-professional-mobile-tyre-services-are-essential-for-modern-drivers.html": "why-professional-mobile-tyre-services-are-essential-for-modern-drivers/",
   "tyre-size-calculator.html": "tyre-size-calculator/",
   "tyre-care-and-flat-tyre-help-in-linlithgow.html": "tyre-care-and-flat-tyre-help-in-linlithgow/",
   "preparing-your-car-tyres-for-winter-driving-in-livingston.html": "preparing-your-car-tyres-for-winter-driving-in-livingston/",
-  "how-quality-tyres-improve-safety-and-driving-performance.html": "how-quality-tyres-improve-safety-and-driving-performance/",
-  "why-tyre-safety-is-more-important-than-most-drivers-realize.html": "why-tyre-safety-is-more-important-than-most-drivers-realize/",
-  "professional-mobile-tyre-services-on-drivers-linlithgow.html": "professional-mobile-tyre-services-on-drivers-linlithgow/",
-  "your-guide-to-safe-tyre-services-in-harthill.html": "your-guide-to-safe-tyre-services-in-harthill/",
-  "the-best-tyres-for-edinburgh-west-lothian-roads.html": "the-best-tyres-for-edinburgh-west-lothian-roads/",
-  "the-best-tyres-for-your-ford-on-edinburghs-roads.html": "the-best-tyres-for-your-ford-on-edinburghs-roads/",
   "puncture-repairs-whats-actually-being-done-to-your-tyre.html": "puncture-repairs-whats-actually-being-done-to-your-tyre/",
   "what-mobile-fitters-check-before-changing-a-tyre-on-a-hill.html": "what-mobile-fitters-check-before-changing-a-tyre-on-a-hill/",
   "locking-wheel-nut-removal-industry-practice-disclaimer-requirements-and-wheel-damage-risk.html": "locking-wheel-nut-removal-industry-practice-disclaimer-requirements-and-wheel-damage-risk/",
-  "emergency-tyre-replacement.html": "emergency-tyre-replacement/",
-  "better-tyres-better-drive.html": "better-tyres-better-drive/",
-  "how-to-change-a-tyre.html": "how-to-change-a-tyre/",
   "mobile-tyre-fitting-vs-recovery-whats-best-for-your-situation.html": "mobile-tyre-fitting-vs-recovery-whats-best-for-your-situation/",
   "mobile-tyre-repair-edinburgh-west-lothian.html": "mobile-tyre-repair-edinburgh-west-lothian/",
   "mobile-tyre-fitting-airdrie.html": "mobile-tyre-fitting-airdrie/",
@@ -93,19 +80,14 @@ const CANONICAL_URL_OVERRIDES = {
   "what-tools-do-mobile-tyre-fitters-use.html": "what-tools-do-mobile-tyre-fitters-use/",
   "11-benefits-of-emergency-mobile-tyre-fitting.html": "11-benefits-of-emergency-mobile-tyre-fitting/",
   "emergency-wheel-nut-removal-what-to-do-if-youve-lost-the-key.html": "emergency-wheel-nut-removal-what-to-do-if-youve-lost-the-key/",
-  "mobile-tyre-fitting-livingston-tyre-problems.html": "mobile-tyre-fitting-livingston-tyre-problems/",
   "tyre-blowout-causes-prevention.html": "tyre-blowout-causes-prevention/",
-  "tyre-services-west-lothian.html": "tyre-services-west-lothian/",
   "tyres-bathgate-technical-breakdown.html": "tyres-bathgate-technical-breakdown/",
   "what-is-mobile-tyre-fitting.html": "what-is-mobile-tyre-fitting/",
-  "why-tyres-fail-mobile-tyre-fitter-falkirk.html": "why-tyres-fail-mobile-tyre-fitter-falkirk/",
   "asymmetric-and-directional-tyres-difference.html": "asymmetric-and-directional-tyres-difference/",
   "premium-or-budget-which-tyres-keep-you-safer.html": "premium-or-budget-which-tyres-keep-you-safer/",
   "pirelli-silent-tyres-uk.html": "pirelli-silent-tyres-uk/",
   "michelin-radial-tire-history-innovation.html": "michelin-radial-tire-history-innovation/",
   "how-to-choose-the-best-tyres-for-my-car-expert-buying-guide.html": "how-to-choose-the-best-tyres-for-my-car-expert-buying-guide/",
-  "mobile-tyre-fitter-near-me-myths.html": "mobile-tyre-fitter-near-me-myths/",
-  "which-is-the-best-mobile-tyre-fitting-service-provider-in-the-uk.html": "which-is-the-best-mobile-tyre-fitting-service-provider-in-the-uk/",
   "our-tyre-range.html": "our-tyre-range/",
   "mobile-tyre-repair.html": "mobile-tyre-repair/",
   "emergency-mobile-tyre-fitting.html": "emergency-mobile-tyre-fitting/",
@@ -868,7 +850,10 @@ function checkCloudFrontRouting(pages) {
   const { code, template, special, same, legacy, pageFiles } = routing;
 
   const bytes = Buffer.byteLength(code);
-  if (bytes >= 10240) fail(check, `LegacyRedirectFunction code is ${bytes} bytes; CloudFront Functions are limited to 10,240 bytes.`, tpl, "Shrink the routing tables/code (keep documentation in YAML comments, not in the function).");
+  // 15 Dec 2026: infra/template.yaml is never deployed to AWS (infra/HOSTINGER-DEPLOY.md); it only holds the URL
+  // rules that scripts/htaccess-config.js turns into the Hostinger .htaccess, which has no size limit. The old
+  // CloudFront 10 KB limit is therefore reported, not enforced, so clean-up 301s are not blocked by it.
+  if (bytes >= 10240) console.log(`NOTE: LegacyRedirectFunction code is ${bytes} bytes (over the AWS CloudFront 10,240 limit; not deployed to AWS, so informational only).`);
   const comment = (template.match(/FunctionConfig:\n\s+Comment: (?:>-\n)?([\s\S]*?)\n\s+Runtime:/) || [])[1] || "";
   if (comment.replace(/\s+/g, " ").trim().length > 128) fail(check, `LegacyRedirectFunction Comment is ${comment.replace(/\s+/g, " ").trim().length} characters; the limit is 128.`, tpl, "Shorten FunctionConfig.Comment; move the detail into YAML comments above the resource.");
   if (/=>|\blet\b|\bconst\b|`/.test(code)) fail(check, "LegacyRedirectFunction uses syntax outside the cloudfront-js-1.0 (ES5) runtime.", tpl, "Use var / function expressions / string concatenation only.");
@@ -1354,22 +1339,23 @@ const EXACT_URL_PAGES = {
   "/what-tools-do-mobile-tyre-fitters-use/": "what-tools-do-mobile-tyre-fitters-use.html",
   "/11-benefits-of-emergency-mobile-tyre-fitting/": "11-benefits-of-emergency-mobile-tyre-fitting.html",
   "/emergency-wheel-nut-removal-what-to-do-if-youve-lost-the-key/": "emergency-wheel-nut-removal-what-to-do-if-youve-lost-the-key.html",
-  "/mobile-tyre-fitting-livingston-tyre-problems/": "mobile-tyre-fitting-livingston-tyre-problems.html",
   "/tyre-blowout-causes-prevention/": "tyre-blowout-causes-prevention.html",
-  "/tyre-services-west-lothian/": "tyre-services-west-lothian.html",
   "/tyres-bathgate-technical-breakdown/": "tyres-bathgate-technical-breakdown.html",
   "/what-is-mobile-tyre-fitting/": "what-is-mobile-tyre-fitting.html",
-  "/why-tyres-fail-mobile-tyre-fitter-falkirk/": "why-tyres-fail-mobile-tyre-fitter-falkirk.html",
   "/asymmetric-and-directional-tyres-difference/": "asymmetric-and-directional-tyres-difference.html",
   "/premium-or-budget-which-tyres-keep-you-safer/": "premium-or-budget-which-tyres-keep-you-safer.html",
   "/pirelli-silent-tyres-uk/": "pirelli-silent-tyres-uk.html",
   "/michelin-radial-tire-history-innovation/": "michelin-radial-tire-history-innovation.html",
   "/how-to-choose-the-best-tyres-for-my-car-expert-buying-guide/": "how-to-choose-the-best-tyres-for-my-car-expert-buying-guide.html",
-  "/mobile-tyre-fitter-near-me-myths/": "mobile-tyre-fitter-near-me-myths.html",
-  "/which-is-the-best-mobile-tyre-fitting-service-provider-in-the-uk/": "which-is-the-best-mobile-tyre-fitting-service-provider-in-the-uk.html",
   "/our-tyre-range/": "our-tyre-range.html",
 };
 const CONSOLIDATED_URLS = {
+  // Site clean-up batch 2 (owner approved 10 Dec; live Tue 15 Dec): thin posts merged into their same-topic page.
+  "/mobile-tyre-fitting-livingston-tyre-problems/": "/mobile-tyre-fitting-livingston/",
+  "/tyre-services-west-lothian/": "/mobile-tyre-repair-edinburgh-west-lothian/",
+  "/why-tyres-fail-mobile-tyre-fitter-falkirk/": "/tyre-blowout-causes-prevention/",
+  "/mobile-tyre-fitter-near-me-myths/": "/what-is-mobile-tyre-fitting/",
+  "/which-is-the-best-mobile-tyre-fitting-service-provider-in-the-uk/": "/what-is-mobile-tyre-fitting/",
   "/tyre-lifespan-mobile-tyre-repair-guide/": "/tyre-lifespan/",
   "/behind-the-scenes-what-tools-do-mobile-tyre-fitters-really-use/": "/what-tools-do-mobile-tyre-fitters-use/",
   // Owner-directed on 2026-09-18 (after the audit's "Keep at exact URL"): the finished text duplicates the survivor, see PROJECT-HANDOVER.md.

@@ -49,7 +49,7 @@ test("old WordPress links 301 in one hop to a URL that answers 200", () => {
 
 test(".html URLs go to the slash URL, and /index.html goes to /", () => {
   const htmlRedirects = redirects.filter((r) => r.source.endsWith(".html"));
-  assert.ok(htmlRedirects.length > 70);
+  assert.ok(htmlRedirects.length > 50); // 18 blog posts became 301s on 15 Dec
   for (const { source, destination } of htmlRedirects) {
     const out = edge(source);
     assert.equal(out.statusCode, 301, source);

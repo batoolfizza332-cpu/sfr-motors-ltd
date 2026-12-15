@@ -33,7 +33,7 @@ function addresses(node, out = []) {
 }
 
 test("every page: footer shows the exact GBP address, landline, WhatsApp mobile, info@ and the unchanged legal line", () => {
-  assert.ok(pages.length >= 80);
+  assert.ok(pages.length >= 64); // 18 blog posts became 301s on 15 Dec
   for (const [f, html] of pages) {
     const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
     assert.ok(footer.includes(`<span>${ADDR}</span>`), `${f}: footer address`);
