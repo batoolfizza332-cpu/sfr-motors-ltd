@@ -56,7 +56,7 @@ dist/                       build output (gitignored)
 ## Rules that never change without the owner
 
 * Never invent business claims, prices, response times, coverage areas, reviews or certifications.
-* No street address anywhere; contact channels are phone 0131 202 0289, WhatsApp 07448 427154, info@sfrmotors.co.uk.
+* Business name and address exactly as the live Google Business Profile (owner decision 7 Dec 2026): SFR Motors Ltd Mobile Tyre Fitters, 39 S Loch Park, Bathgate EH48 2QZ. No other spelling, postcode or Plus Code, and never the London registered-office address. Contact: phone 0131 202 0289, WhatsApp 07448 427154, info@sfrmotors.co.uk.
 * Do not change approved URLs, redirects, titles or structured data without the owner.
 * Never touch DNS, MX/e-mail records or Hostinger plan settings from this repository.
 * Never put a password, token or private key in the repository.
