@@ -970,9 +970,9 @@ function checkOwnerApprovedCorrections(pages) {
   // -- Google Map: nothing from Google before a deliberate click ------------------
   for (const [file, page] of Object.entries(pages)) {
     if (/<iframe\b/i.test(page.html)) fail(check, "Page contains an <iframe> at load time; the map must be created only after the visitor clicks.", `site/${file}`, "Use the click-to-load placeholder (data-sfr-map).");
-    // Allowed: the explicit directions / reviews / footer "Find us on Google Maps" links (nothing loads until clicked)
+    // Allowed: the explicit directions / reviews / ad-page hero "Read our reviews on Google" (16 Dec) / footer "Find us on Google Maps" links (nothing loads until clicked)
     // and JSON-LD sameAs (structured data, never fetched by the browser).
-    const stripped = page.html.replace(/<a\b[^>]*class="sfr-(?:map__directions|reviews__link|footer__maps)"[\s\S]*?<\/a>/g, "").replace(/data-src="[^"]*"/g, "").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+    const stripped = page.html.replace(/<a\b[^>]*class="sfr-(?:map__directions|reviews__link|footer__maps|page-hero__reviews)"[\s\S]*?<\/a>/g, "").replace(/data-src="[^"]*"/g, "").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
     if (/google\.com\/maps|maps\.google\.com/.test(stripped)) fail(check, "Page references Google Maps outside the click-to-load button/link.", `site/${file}`, "Keep the map URL only in the button's data-src and the explicit 'View ... on Google Maps' / 'Read reviews' links.");
   }
   const contact = pages["contact.html"] ? pages["contact.html"].html : "";

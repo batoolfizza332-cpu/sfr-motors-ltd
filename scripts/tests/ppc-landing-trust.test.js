@@ -20,7 +20,8 @@ const PAGES = {
   "mobile-tyre-fitting-livingston.html": { h1: "Mobile Tyre Fitting Livingston", title: null },
   "mobile-tyre-repair.html": { h1: "Mobile Tyre Repair, At Your Location", title: "Mobile Tyre Repair | SFR Motors Ltd" },
 };
-const RATING = "Rated 4.9 on Google — trusted by hundreds of local customers";
+// Owner decision 16 Dec (PPC 10/10 request): "Read our reviews on Google", linked to the GBP listing, no number.
+const REVIEW_LINK = '<a class="sfr-page-hero__reviews" href="https://maps.google.com/?cid=8397920344570077932" target="_blank" rel="noopener">Read our reviews on Google</a>';
 const SUB = "24/7 mobile tyre fitting — usually with you in 40–60 minutes";
 const ALT = "SFR Motors Ltd Mobile Tyre Fitters van at a customer's car";
 const REAL_PHOTOS = /\/assets\/img\/(home-hero-van-roadside|job-audi-a4-roadside-service)-\d+\.(webp|avif)/;
@@ -48,14 +49,11 @@ for (const [file, want] of Object.entries(PAGES)) {
     assert.equal((text(hero).match(/40–60 minutes/g) || []).length, 1, "the arrival time appears once in the hero");
   });
 
-  test(`${file}: the rating line is plain text directly above the buttons (no count, no link, no schema)`, () => {
+  test(`${file}: the review line links to the Google listing, with no number and no schema`, () => {
     const m = hero.match(/<p class="sfr-page-hero__rating">([\s\S]*?)<\/p>\s*<div class="sfr-page-hero__actions">/);
-    assert.ok(m, "rating line sits directly above the buttons (so the Call bar / cookie card can never cut it)");
-    assert.equal(text(m[1]), "★ " + RATING);
-    assert.match(m[1], /^<span class="sfr-page-hero__star" aria-hidden="true">★<\/span> /, "one decorative star only (5 stars next to 4.9 would overstate it; testing 6 Dec)");
-    assert.doesNotMatch(m[1], /<a[\s>]/, "no link (owner rule: no Google review link on the site)");
-    assert.doesNotMatch(m[1], /\d{2,}/, "no review count");
-    assert.equal(text(html).split(RATING).length - 1, 1, "once per page");
+    assert.ok(m, "review line sits directly above the buttons");
+    assert.equal(m[1], REVIEW_LINK);
+    assert.doesNotMatch(html, /Rated 4\.9|★|hundreds of/, "old rating line removed (owner decision 16 Dec)");
     assert.doesNotMatch(html, /aggregateRating|"@type"\s*:\s*"Review"/, "no rating/review schema");
   });
 
@@ -105,7 +103,7 @@ test("the new hero styles exist in main.css", () => {
   const css = fs.readFileSync(path.join(SITE, "assets", "css", "main.css"), "utf8");
   assert.match(css, /\.sfr-page-hero__sub\{/);
   assert.match(css, /\.sfr-page-hero__rating\{/);
-  assert.match(css, /\.sfr-page-hero__star\{/);
+  assert.match(css, /\.sfr-page-hero__rating a\{/);
   // Short phones: tighter spacing keeps both hero buttons above the fixed Call bar (checked live in test-banner.js).
   assert.match(css, /@media \(max-width:600px\) and \(max-height:860px\)\{\s*\.sfr-page-hero--lp\{padding-top:16px;\}/);
 });

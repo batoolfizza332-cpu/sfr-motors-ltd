@@ -23,8 +23,9 @@ test("sub-line directly under the H1", () => {
   assert.equal(text(after.match(/<p class="sfr-page-hero__sub">[\s\S]*?<\/p>/)[0]), "24/7 mobile tyre fitting — usually with you in 40–60 minutes");
 });
 
-test("no rating line on Whitburn", () => {
-  assert.doesNotMatch(hero, /sfr-page-hero__rating|Rated 4\.9/);
+test("Whitburn has no star rating, only the linked review line (owner decision 16 Dec)", () => {
+  assert.doesNotMatch(hero, /Rated 4\.9|★/);
+  assert.match(hero, /<p class="sfr-page-hero__rating"><a class="sfr-page-hero__reviews" href="https:\/\/maps\.google\.com\/\?cid=8397920344570077932" target="_blank" rel="noopener">Read our reviews on Google<\/a><\/p>/);
 });
 
 test("Call button shows the number; WhatsApp unchanged", () => {
