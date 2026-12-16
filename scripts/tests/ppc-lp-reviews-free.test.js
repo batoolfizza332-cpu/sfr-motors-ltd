@@ -11,8 +11,8 @@ const path = require("path");
 const SITE = path.join(__dirname, "..", "..", "site");
 const LINE = '<p class="sfr-page-hero__rating"><a class="sfr-page-hero__reviews" href="https://maps.google.com/?cid=8397920344570077932" target="_blank" rel="noopener">Read our reviews on Google</a></p>';
 const AD_PAGES = [
-  "mobile-tyre-fitting.html", "mobile-tyre-repair.html", "emergency-mobile-tyre-fitting.html", "roadside-tyre-fitting.html",
-  "emergency-tyre-change.html", /* served at /24-7-mobile-tyre-replacement/ */ "mobile-tyre-replacement.html",
+  "mobile-tyre-fitting.html", "mobile-tyre-repair.html", "emergency-mobile-tyre-fitting.html", /* roadside + 24-7 merged into it 17 Dec */
+  "mobile-tyre-replacement.html",
   "mobile-locking-wheel-nut-removal.html", "mobile-tyre-fitting-bathgate.html", "mobile-tyre-fitting-livingston.html",
   "mobile-tyre-fitting-edinburgh.html", "mobile-tyre-fitting-whitburn.html",
 ];
@@ -37,7 +37,6 @@ test("no 'free quote' wording anywhere on the site", () => {
 test('keyword H1s on emergency, roadside and repair', () => {
   const h1 = (f) => fs.readFileSync(path.join(SITE, f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.equal(h1('emergency-mobile-tyre-fitting.html'), 'Emergency Mobile Tyre Fitting &amp; Puncture Repair');
-  assert.equal(h1('roadside-tyre-fitting.html'), 'Roadside Tyre Change &mdash; We Come To You');
   assert.equal(h1('mobile-tyre-repair.html'), 'Mobile Tyre &amp; Puncture Repair, At Your Location');
 });
 

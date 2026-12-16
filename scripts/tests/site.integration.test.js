@@ -23,9 +23,9 @@ test.after(() => server && server.close());
 const sitemapPaths = () => [...fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/sfrmotors\.co\.uk([^<]*)<\/loc>/g)].map((m) => m[1]);
 const get = (p) => fetch(base + p, { redirect: "manual", headers: { host: "sfrmotors.co.uk" } });
 
-test("all 63 sitemap pages return 200", async () => {
+test("all 61 sitemap pages return 200", async () => {
   const paths = sitemapPaths();
-  assert.equal(paths.length, 63);
+  assert.equal(paths.length, 61);
   for (const p of paths) assert.equal((await get(p)).status, 200, p);
 });
 

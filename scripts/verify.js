@@ -42,7 +42,6 @@ function listHtmlFiles() {
 // duplicate content at two URLs. Keyed by filename; value is the public
 // URL path (no leading slash).
 const CANONICAL_URL_OVERRIDES = {
-  "emergency-tyre-change.html": "24-7-mobile-tyre-replacement/",
   "about.html": "about-us/",
   "contact.html": "contact-us/",
   "broxburn.html": "broxburn/",
@@ -91,7 +90,6 @@ const CANONICAL_URL_OVERRIDES = {
   "our-tyre-range.html": "our-tyre-range/",
   "mobile-tyre-repair.html": "mobile-tyre-repair/",
   "emergency-mobile-tyre-fitting.html": "emergency-mobile-tyre-fitting/",
-  "roadside-tyre-fitting.html": "roadside-tyre-fitting/",
   "mobile-tyre-fitting.html": "mobile-tyre-fitting/",
   "mobile-tyre-fitting-armadale.html": "mobile-tyre-fitting-armadale/",
   "mobile-tyre-fitting-kirkliston.html": "mobile-tyre-fitting-kirkliston/",

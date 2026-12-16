@@ -13,10 +13,9 @@ const SITE = path.join(__dirname, "..", "..", "site");
 const LINKS = [
   ["tyre-blowout-causes-prevention", "/emergency-mobile-tyre-fitting/", "emergency mobile tyre fitting"],
   ["11-benefits-of-emergency-mobile-tyre-fitting", "/emergency-mobile-tyre-fitting/", "emergency mobile tyre fitting"],
-  ["11-benefits-of-emergency-mobile-tyre-fitting", "/roadside-tyre-fitting/", "roadside tyre fitting"],
-  ["what-mobile-fitters-check-before-changing-a-tyre-on-a-hill", "/roadside-tyre-fitting/", "roadside tyre fitting"],
-  ["emergency-mobile-tyre-fitting", "/roadside-tyre-fitting/", "the roadside"],
-  ["mobile-tyre-fitting", "/roadside-tyre-fitting/", "roadside if you're stuck"],
+  ["11-benefits-of-emergency-mobile-tyre-fitting", "/emergency-mobile-tyre-fitting/", "roadside tyre fitting"], // roadside merged into emergency 17 Dec
+  ["what-mobile-fitters-check-before-changing-a-tyre-on-a-hill", "/emergency-mobile-tyre-fitting/", "roadside tyre fitting"],
+  ["mobile-tyre-fitting", "/emergency-mobile-tyre-fitting/", "roadside if you're stuck"],
   ["puncture-repair-at-home-edinburgh", "/mobile-tyre-repair/", "Mobile tyre repair"],
   ["pothole-damage-tyre-wheel-checks", "/mobile-tyre-repair/", "mobile tyre repair"],
   ["mobile-tyre-fitting-addiewell", "/mobile-tyre-fitting-whitburn/", "Whitburn"],

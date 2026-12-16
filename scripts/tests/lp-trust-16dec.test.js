@@ -11,7 +11,7 @@ const path = require("path");
 
 const SITE = path.join(__dirname, "..", "..", "site");
 const town = ["mobile-tyre-fitting-edinburgh", "mobile-tyre-fitting-bathgate", "mobile-tyre-fitting-livingston", "mobile-tyre-fitting-whitburn"];
-const gen = ["mobile-tyre-fitting", "mobile-tyre-repair", "mobile-locking-wheel-nut-removal", "emergency-mobile-tyre-fitting", "roadside-tyre-fitting", "emergency-tyre-change", "mobile-tyre-replacement"];
+const gen = ["mobile-tyre-fitting", "mobile-tyre-repair", "mobile-locking-wheel-nut-removal", "emergency-mobile-tyre-fitting", "mobile-tyre-replacement"];
 const heroOf = (f) => fs.readFileSync(path.join(SITE, f + ".html"), "utf8").match(/<section class="sfr-page-hero[^"]*"[\s\S]*?<\/section>/)[0];
 const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&mdash;/g, "—").replace(/&ndash;/g, "–").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
