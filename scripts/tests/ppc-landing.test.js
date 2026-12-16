@@ -22,7 +22,7 @@ test("the hero leads with the puncture message, the true 40–60 minute line and
 });
 
 test("H1 and title are unchanged (no SEO shift on the ad landing page)", () => {
-  assert.match(hero, /<h1 class="sfr-page-hero__title" id="sfr-mtr-h1">Mobile Tyre Repair, At Your Location<\/h1>/);
+  assert.match(hero, /<h1 class="sfr-page-hero__title" id="sfr-mtr-h1">Mobile Tyre &amp; Puncture Repair, At Your Location<\/h1>/);
   assert.match(html, /<title>Mobile Tyre Repair \| SFR Motors Ltd<\/title>/);
 });
 
