@@ -52,3 +52,16 @@ test("the emergency page covers repair OR replace, and at the roadside", () => {
   assert.match(h, /roadside/);
   assert.doesNotMatch(h, /<a href="\/emergency-mobile-tyre-fitting\/">/, "no self-link");
 });
+
+test("the emergency page carries the roadside and 24/7 FAQs (visible and in FAQPage JSON-LD, same text)", () => {
+  const h = fs.readFileSync(path.join(SITE, "emergency-mobile-tyre-fitting.html"), "utf8");
+  for (const q of ["What should I do if I get a flat tyre on the road?", "Can you find me if I don't know the exact address?", "What counts as a tyre emergency?"]) {
+    assert.ok(h.includes(JSON.stringify(q)), `JSON-LD: ${q}`);
+    assert.ok(h.includes(`<span class="sfr-faq__q">${q.replace(/'/g, "&#39;")}</span>`), `visible: ${q}`);
+  }
+});
+
+test("gclid survives the 301", () => {
+  assert.deepEqual(simulateApache(ht, { host: "sfrmotors.co.uk", https: true, uri: "/roadside-tyre-fitting/", query: "gclid=abc" }, { hasFile: () => true, isDir: () => false }),
+    { redirect: T + "?gclid=abc" });
+});
