@@ -18,7 +18,7 @@ const PAGES = {
   "mobile-tyre-fitting.html": { h1: "Mobile Tyre Fitting &mdash; We Come To You", title: null },
   "mobile-tyre-fitting-bathgate.html": { h1: "Mobile Tyre Fitting Bathgate", title: "Mobile Tyre Fitting Bathgate | 24/7 Tyres | SFR Motors" }, // changed 14 Dec (PPC item 3 + SEO),
   "mobile-tyre-fitting-livingston.html": { h1: "Mobile Tyre Fitting Livingston", title: null },
-  "mobile-tyre-repair.html": { h1: "Mobile Tyre Repair, At Your Location", title: "Mobile Tyre Repair | SFR Motors Ltd" },
+  "mobile-tyre-repair.html": { h1: "Mobile Tyre &amp; Puncture Repair, At Your Location" /* PPC item 4, 16 Dec */, title: "Mobile Tyre Repair | SFR Motors Ltd" },
 };
 // Owner decision 16 Dec (PPC 10/10 request): "Read our reviews on Google", linked to the GBP listing, no number.
 const REVIEW_LINK = '<a class="sfr-page-hero__reviews" href="https://maps.google.com/?cid=8397920344570077932" target="_blank" rel="noopener">Read our reviews on Google</a>';

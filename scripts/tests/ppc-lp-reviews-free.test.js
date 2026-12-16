@@ -32,3 +32,23 @@ test("no 'free quote' wording anywhere on the site", () => {
   const hits = fs.readdirSync(SITE).filter((f) => f.endsWith(".html") && /free quote/i.test(fs.readFileSync(path.join(SITE, f), "utf8")));
   assert.deepEqual(hits, []);
 });
+
+// PPC item 4 (16 Dec): H1s that match the ad keywords, true and short.
+test('keyword H1s on emergency, roadside and repair', () => {
+  const h1 = (f) => fs.readFileSync(path.join(SITE, f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+  assert.equal(h1('emergency-mobile-tyre-fitting.html'), 'Emergency Mobile Tyre Fitting &amp; Puncture Repair');
+  assert.equal(h1('roadside-tyre-fitting.html'), 'Roadside Tyre Change &mdash; We Come To You');
+  assert.equal(h1('mobile-tyre-repair.html'), 'Mobile Tyre &amp; Puncture Repair, At Your Location');
+});
+
+// Testing 16 Dec: no 'free' next to quote/price/estimate in visible text anywhere (not an approved offer).
+test('no \'free\' offer wording near quote, price or estimate anywhere on the site', () => {
+  const hits = [];
+  for (const f of fs.readdirSync(SITE).filter((f) => f.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(SITE, f), 'utf8').replace(/<script[\s\S]*?<\/script>/g, ' ');
+    const txt = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const metas = (html.match(/content="[^"]*"/g) || []).join(' ');
+    if (/\bfree\b[^.]{0,40}\b(quote|price|estimate|quotation)s?\b/i.test(txt + ' ' + metas)) hits.push(f);
+  }
+  assert.deepEqual(hits, []);
+});
