@@ -33,10 +33,11 @@ test("each formerly weakly linked page gets its new in-context link", () => {
   for (const [from, to] of Object.entries(links)) assert.ok(read(from).includes(`href="${to}"`), `${from} -> ${to}`);
 });
 
-test("sitemap lastmod 2026-12-13 only on the 21 pages changed in this release", () => {
+// 17 Dec 2026: 4 of the 21 (the blog rewrites) moved on to lastmod 2026-12-17; see blog-rewrites-17dec.test.js.
+test("sitemap lastmod 2026-12-13 only on the 17 pages changed in that release and not changed since", () => {
   const sm = read("sitemap.xml");
   const changed = [...sm.matchAll(/<loc>https:\/\/sfrmotors\.co\.uk([^<]*)<\/loc>\s*<lastmod>2026-12-13<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.equal(changed.length, 21);
+  assert.equal(changed.length, 17);
   for (const u of ["/", "/mobile-tyre-fitting-bathgate/", "/tyre-pressure-monitoring-system/", "/mobile-tyre-repair/", "/tyre-lifespan/"]) assert.ok(changed.includes(u), u);
   assert.ok(!changed.includes("/mobile-tyre-puncture-repair/"));
 });
