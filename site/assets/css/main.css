@@ -2195,11 +2195,12 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   .sfr-consent__card--compact .sfr-consent__text{line-height:1.4;margin-bottom:8px;}
   .sfr-consent__card--compact .sfr-consent__btn{padding:8px 6px;}
 }
-/* Short phones (e.g. 360x640, iPhone SE 375x667, 360x740): at the bottom the banner would cover the hero Call / WhatsApp
-   buttons, so it sits at the top instead, over the header. PPC landing-page request, 17 Nov 2026. Taller phones and
-   desktops keep it at the bottom (owner request 11 Dec 2026). */
+/* Short phones (e.g. 360x640, iPhone SE 375x667, 360x740): at the bottom the strip would cover the hero Call / WhatsApp
+   buttons (PPC rule, 17 Nov 2026), and at the very top it covered the header Call icon (PPC request 13 Dec 2026, item 2).
+   So it sits just below the header (top bar + header = 102px tall on phones). Taller phones and desktops keep it at the
+   bottom (owner request 11 Dec 2026), with the floating Call button just above it (assets/js/main.js). */
 @media (max-width:600px) and (max-height:760px){
-  .sfr-consent:not(.sfr-consent--settings){top:0;bottom:auto;padding:calc(8px + env(safe-area-inset-top)) 8px 0;}
+  .sfr-consent:not(.sfr-consent--settings){top:0;bottom:auto;padding:calc(108px + env(safe-area-inset-top)) 8px 0;}
 }
 .sfr-consent__btn:focus-visible,
 .sfr-consent__close:focus-visible,

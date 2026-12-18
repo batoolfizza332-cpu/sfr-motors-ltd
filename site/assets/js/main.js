@@ -59,14 +59,26 @@
     var callFabText = callFab.querySelector("span");
     if (callFabText) callFabText.textContent = "Call";
     document.body.appendChild(callFab);
-    // While the hero Call / WhatsApp buttons are on screen the floating button steps aside (it would sit on top of them on
-    // short phones); it appears as soon as they scroll away, so calling is always one tap away.
-    var heroActions = document.querySelector("main .sfr-hero__actions, main .sfr-page-hero__actions");
-    if (heroActions && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        callFab.classList.toggle("sfr-callfab--hidden", entries[0].isIntersecting);
-      }).observe(heroActions);
-    }
+    // Shown from page load (owner choice "Option B", 13 Dec 2026). Two exceptions keep every button tappable:
+    // - while the cookie strip is open at the bottom of the screen, the button sits just above it;
+    // - if it would sit on top of a hero Call / WhatsApp button (very short phones only), it steps aside until it does not.
+    var heroBtns = document.querySelectorAll("main .sfr-hero__actions a, main .sfr-page-hero__actions a");
+    var overlaps = function (a, b) { return a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right; };
+    var queued = false;
+    var placeCallFab = function () {
+      queued = false;
+      var card = document.querySelector(".sfr-consent:not(.sfr-consent--settings) .sfr-consent__card");
+      var cardTop = card ? card.getBoundingClientRect().top : 0;
+      callFab.style.bottom = card && cardTop > window.innerHeight / 2 ? (window.innerHeight - cardTop + 12) + "px" : "";
+      var fab = callFab.getBoundingClientRect(), hide = false;
+      for (var i = 0; i < heroBtns.length && !hide; i++) hide = overlaps(fab, heroBtns[i].getBoundingClientRect());
+      callFab.classList.toggle("sfr-callfab--hidden", hide);
+    };
+    var queuePlace = function () { if (!queued) { queued = true; window.requestAnimationFrame(placeCallFab); } };
+    if ("MutationObserver" in window) new MutationObserver(queuePlace).observe(document.body, { childList: true });
+    window.addEventListener("resize", queuePlace);
+    if (heroBtns.length) window.addEventListener("scroll", queuePlace, { passive: true });
+    placeCallFab();
   }
 
   // ---- Quote / contact form ----

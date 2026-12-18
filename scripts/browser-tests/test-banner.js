@@ -69,6 +69,9 @@ const MEASURE = `(() => {
     // Banner placement: at the bottom of the screen (owner request 11 Dec), not over the header.
     bannerAtBottom: b ? Math.abs(vh - b.bottom) <= 24 : false,
     oldBar: !!document.querySelector('.sfr-callbar'),
+    // PPC request 13 Dec 2026 (item 2): the banner must not cover the header Call icon, nor the floating Call button.
+    headerCallFree: (() => { const h = document.querySelector('.sfr-header__call'); if (!h || !b) return true; const r = h.getBoundingClientRect(); return !(r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right); })(),
+    fabFree: (() => { const f = document.querySelector('.sfr-callfab'); if (!f || !b) return true; const r = f.getBoundingClientRect(); return !(r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right); })(),
     fab: (() => { const f = document.querySelector('.sfr-callfab'); if (!f) return null; const r = f.getBoundingClientRect();
       return { w: Math.round(r.width), h: Math.round(r.height), right: Math.round(innerWidth - r.right), bottom: Math.round(vh - r.bottom),
         tel: f.getAttribute('href'), label: f.getAttribute('aria-label') || '', pos: getComputedStyle(f).position,
@@ -103,8 +106,11 @@ const MEASURE = `(() => {
         check(`${tag}: floating Call button fixed in the bottom-right corner, at least 56x56, dials the business`,
           m.fab && m.fab.pos === "fixed" && m.fab.w >= 56 && m.fab.h >= 56 && m.fab.w <= 72 && m.fab.right >= 8 && m.fab.right <= 24 &&
           m.fab.tel === "tel:+441312020289" && /0131 202 0289/.test(m.fab.label), m.fab);
-        // On the first screen the hero buttons are visible, so the floating button steps aside; after scrolling it shows.
-        check(`${tag}: floating Call button hidden while the hero buttons are on screen`, m.fab && m.fab.shown === false, m.fab);
+        // Owner choice 13 Dec 2026 (Option B): the floating Call button shows from page load, and never under the banner
+        // or on top of the hero buttons (the WhatsApp / Call checks above report 'under-callfab' if it did).
+        check(`${tag}: floating Call button visible from page load`, m.fab && m.fab.shown === true && m.fab.bottom >= 0, m.fab);
+        check(`${tag}: cookie banner does not cover the floating Call button`, m.fabFree);
+        check(`${tag}: cookie banner does not cover the header Call icon`, m.headerCallFree);
         await p.eval(`window.scrollTo(0, document.documentElement.scrollHeight)`);
         await sleep(250);
         const fabShown = await p.eval(`(() => { const f = document.querySelector('.sfr-callfab'); const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== 'hidden' && r.bottom <= innerHeight && r.top >= 0; })()`);
