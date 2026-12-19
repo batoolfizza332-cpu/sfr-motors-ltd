@@ -24,7 +24,7 @@ test("the target serves a page (no chain)", () => {
 });
 
 test("2 old WordPress paths 301 to their same-topic pages", () => {
-  assert.deepEqual(go("/mobile-tyre-change/"), { redirect: "https://sfrmotors.co.uk/24-7-mobile-tyre-replacement/" });
+  assert.deepEqual(go("/mobile-tyre-change/"), { redirect: "https://sfrmotors.co.uk/emergency-mobile-tyre-fitting/" } /* 24-7 merged into emergency 17 Dec */);
   assert.deepEqual(go("/mobile-tyre-fitting-3"), { redirect: "https://sfrmotors.co.uk/mobile-tyre-fitting/" });
 });
 

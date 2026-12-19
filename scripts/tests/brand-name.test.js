@@ -20,8 +20,8 @@ const pages = [];
 })(dir);
 const withHeader = pages.filter((p) => fs.readFileSync(p, "utf8").includes("sfr-header__brand-name"));
 
-test("every page with the site header is covered (64 pages; puncture 301 14 Dec, 18 blog 301s 15 Dec)", () => {
-  assert.equal(withHeader.length, 64);
+test("every page with the site header is covered (62 pages; puncture 301 14 Dec, 18 blog 301s 15 Dec, emergency merge 17 Dec)", () => {
+  assert.equal(withHeader.length, 62);
 });
 
 for (const p of withHeader) {

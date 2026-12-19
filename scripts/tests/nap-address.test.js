@@ -33,7 +33,7 @@ function addresses(node, out = []) {
 }
 
 test("every page: footer shows the exact GBP address, landline, WhatsApp mobile, info@ and the unchanged legal line", () => {
-  assert.ok(pages.length >= 64); // 18 blog posts became 301s on 15 Dec
+  assert.ok(pages.length >= 62); // 18 blog posts became 301s on 15 Dec; 2 merged into emergency 17 Dec
   for (const [f, html] of pages) {
     const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
     assert.ok(footer.includes(`<span>${ADDR}</span>`), `${f}: footer address`);
@@ -59,7 +59,7 @@ test("every PostalAddress in schema equals the visible address (street, town, po
       assert.ok(html.includes(ADDR), `${f}: schema address is also visible on the page`);
     }
   }
-  assert.ok(n >= 37, `checked ${n} schema addresses`);
+  assert.ok(n >= 35, `checked ${n} schema addresses`);
 });
 
 test("schema main telephone is the landline; no rating or review schema anywhere", () => {
