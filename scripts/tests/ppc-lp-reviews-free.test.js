@@ -1,5 +1,6 @@
 // PPC "ad landing pages to 10/10" request, owner decision 16 Dec 2026:
-//   - all 11 ad pages show "Read our reviews on Google", linked to the GBP listing, with no number, no star, no schema;
+//   - all 9 ad pages show "Read our reviews on Google", linked to the GBP listing, with no number, no star, no schema,
+//     directly below the Call / WhatsApp buttons so it does not compete with them (PPC request, owner yes 22 Dec 2026);
 //   - no "free quote" wording anywhere on the site (not an approved offer).
 //   node --test scripts/tests/ppc-lp-reviews-free.test.js
 "use strict";
@@ -18,11 +19,12 @@ const AD_PAGES = [
 ];
 
 for (const file of AD_PAGES) {
-  test(`${file}: one linked review line in the hero, directly above the buttons`, () => {
+  test(`${file}: one linked review line in the hero, directly below the buttons`, () => {
     const html = fs.readFileSync(path.join(SITE, file), "utf8");
     const hero = html.match(/<section class="sfr-page-hero[^"]*"[\s\S]*?<\/section>/)[0];
     assert.equal(html.split("Read our reviews on Google").length - 1, 1, "once per page");
-    assert.match(hero, new RegExp(LINE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "\\s*<div class=\"sfr-page-hero__actions\">"));
+    assert.match(hero, new RegExp("<div class=\"sfr-page-hero__actions\">[\\s\\S]*?</div>\\s*" + LINE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")));
+    assert.ok(hero.indexOf("sfr-page-hero__rating") > hero.lastIndexOf("sfr-page-hero__btn"), "after both buttons");
     assert.doesNotMatch(html, /Rated 4\.9|4\.9 on Google|hundreds of local customers/);
     assert.doesNotMatch(html, /aggregateRating|"@type"\s*:\s*"Review"/);
   });

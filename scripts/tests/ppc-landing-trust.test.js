@@ -1,5 +1,5 @@
 // PPC landing-page trust request (owner-approved text, 6 Dec 2026): first screen of the 5 ad pages gets
-//   1. a plain-text Google rating line directly above the buttons, one decorative star (no review count, no link, no schema),
+//   1. a "Read our reviews on Google" link directly below the buttons (moved from above them, owner yes 22 Dec; no number, no schema),
 //   2. the sub-line "24/7 mobile tyre fitting — usually with you in 40–60 minutes" under the unchanged H1,
 //   3. the Call button showing the number,
 //   4. a real SFR van/job photo at full strength (WebP/AVIF, explicit size, high priority, not lazy, descriptive alt).
@@ -50,8 +50,8 @@ for (const [file, want] of Object.entries(PAGES)) {
   });
 
   test(`${file}: the review line links to the Google listing, with no number and no schema`, () => {
-    const m = hero.match(/<p class="sfr-page-hero__rating">([\s\S]*?)<\/p>\s*<div class="sfr-page-hero__actions">/);
-    assert.ok(m, "review line sits directly above the buttons");
+    const m = hero.match(/<div class="sfr-page-hero__actions">[\s\S]*?<\/div>\s*<p class="sfr-page-hero__rating">([\s\S]*?)<\/p>/);
+    assert.ok(m, "review line sits directly below the buttons");
     assert.equal(m[1], REVIEW_LINK);
     assert.doesNotMatch(html, /Rated 4\.9|★|hundreds of/, "old rating line removed (owner decision 16 Dec)");
     assert.doesNotMatch(html, /aggregateRating|"@type"\s*:\s*"Review"/, "no rating/review schema");
