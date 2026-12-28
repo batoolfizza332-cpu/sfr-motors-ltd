@@ -20,8 +20,8 @@ const PAGES = {
   },
   bathgate: {
     h1: "Mobile Tyre Fitting Bathgate",
-    photos: ["job-bathgate-electric-audi-new-tyres", "job-bathgate-tesla-roadside", "job-bathgate-renault-clio-spare-wheel", "job-bathgate-tyre-size-sidewall"],
-    phrases: ["Four New Tyres On An Electric Audi", "he bought it from us", "fitted the spare wheel at the roadside", "less than two years old"],
+    photos: ["job-bathgate-audi-new-tyres", "job-bathgate-tesla-roadside", "job-bathgate-renault-clio-spare-wheel", "job-bathgate-tyre-size-sidewall"],
+    phrases: ["Four New Tyres On An Audi, At Home", "he bought it from us", "fitted the spare wheel at the roadside", "part-worn tyres"],
     gone: ["Do you cover areas near Bathgate too?", "Worn Tyres Found At An MOT"],
   },
 };
@@ -92,4 +92,10 @@ test("bathgate: new-tyre and services section comes right after the van story, b
   const at = ["sfr-loc-jobs-heading", "sfr-loc-van-heading", "sfr-loc-services-heading", "sfr-loc-size-heading", "sfr-map-heading"].map((x) => html.indexOf(`aria-labelledby="${x}"`));
   assert.ok(at[0] > 0);
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
+});
+
+// Owner, 28 Dec 2026: take the tyre-age claim off the page; he does not remember whether the Audi was electric.
+test("bathgate: no tyre-age claim and no unconfirmed 'electric' Audi", () => {
+  const html = fs.readFileSync(path.join(SITE, "mobile-tyre-fitting-bathgate.html"), "utf8");
+  assert.doesNotMatch(html, /two years|electric/i);
 });
