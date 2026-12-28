@@ -1,4 +1,4 @@
-// Livingston + Bathgate: real, owner-confirmed jobs (owner facts 15-16 Dec 2026) replace the generic service cards, the "why" cards
+// Livingston + Bathgate: real, owner-confirmed jobs (owner facts 15-16 and 27 Dec 2026) replace the generic service cards, the "why" cards
 // and the example situations. Title, H1, hero and tracking stay as they were (PPC conditions, 27 Dec 2026).
 //   node --test scripts/tests/town-real-jobs.test.js
 "use strict";
@@ -14,14 +14,14 @@ const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&ndash;/g, "–").replac
 const PAGES = {
   livingston: {
     h1: "Mobile Tyre Fitting Livingston",
-    photos: ["job-livingston-snapped-tpms-valve", "job-livingston-broken-valve-stem"],
-    phrases: ["a petrol station in Deer Park", "We have fitted a run-flat tyre for a driver in Livingston", "live location"],
+    photos: ["job-livingston-toyota-chr-new-tyre", "job-livingston-mg-new-tyre", "job-livingston-broken-valve-stem"],
+    phrases: ["a petrol station in Deer Park", "We never repair a damaged sidewall", "We have fitted a run-flat tyre for a driver in Livingston", "live location"],
     gone: ["Do you cover Pumpherston?", "commuter breakdowns", "A Flat On A Distributor Road"],
   },
   bathgate: {
     h1: "Mobile Tyre Fitting Bathgate",
-    photos: ["job-bathgate-electric-audi-new-tyres", "job-bathgate-tesla-roadside", "job-bathgate-tyre-size-sidewall"],
-    phrases: ["Four New Tyres On An Electric Audi", "he bought it from us", "less than two years old"],
+    photos: ["job-bathgate-electric-audi-new-tyres", "job-bathgate-tesla-roadside", "job-bathgate-renault-clio-spare-wheel", "job-bathgate-tyre-size-sidewall"],
+    phrases: ["Four New Tyres On An Electric Audi", "he bought it from us", "fitted the spare wheel at the roadside", "less than two years old"],
     gone: ["Do you cover areas near Bathgate too?", "Worn Tyres Found At An MOT"],
   },
 };
