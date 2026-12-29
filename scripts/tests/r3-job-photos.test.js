@@ -17,9 +17,9 @@ const PAGES = {
   "mobile-tyre-repair": "job-red-mercedes-flat-tyre-driveway",
   "mobile-locking-wheel-nut-removal": "job-silver-mercedes-wheel-removed",
   "mobile-tyre-fitting-bathgate": "job-red-hatchback-wheel-off",
-  "mobile-tyre-fitting-livingston": "job-silver-suv-wheel-off-street",
+  "mobile-tyre-fitting-livingston": "job-red-suv-wheel-off-garages",
   "mobile-tyre-fitting-edinburgh": "job-blue-van-tenement-street",
-  "mobile-tyre-fitting-linlithgow": "job-roadside-verge-wheel-change",
+  "mobile-tyre-fitting-linlithgow": "job-blue-hatchback-retail-park-roadside",
   "mobile-tyre-fitting-whitburn": "job-night-callout-van-wheel",
 };
 const TOWNS = /Bathgate|Livingston|Edinburgh|Linlithgow|Whitburn|West Lothian|Falkirk|Broxburn|Armadale/i;
