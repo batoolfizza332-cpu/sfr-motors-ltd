@@ -1,4 +1,4 @@
-// Twelve town pages: one real, owner-confirmed job photo each (owner facts 15, 16 and 29 Dec 2026).
+// Twenty town pages: one real, owner-confirmed job photo each (owner facts 15, 16 and 29 Dec 2026; the last eight named on 29 Dec, evening).
 //   node --test scripts/tests/town-photos.test.js
 "use strict";
 const test = require("node:test");
@@ -16,10 +16,10 @@ const section = (html) => {
   return html.slice(i, html.indexOf("</section>", i));
 };
 
-test("all twelve towns are covered and every text is different", () => {
+test("all twenty towns are covered and every text is different", () => {
   const v = Object.values(PAGES);
-  assert.equal(v.length, 12);
-  for (const k of ["photo", "title", "h3", "alt", "text"]) assert.equal(new Set(v.map((x) => x[k])).size, 12, k);
+  assert.equal(v.length, 20);
+  for (const k of ["photo", "title", "h3", "alt", "text"]) assert.equal(new Set(v.map((x) => x[k])).size, 20, k);
 });
 
 for (const [page, d] of Object.entries(PAGES)) {
@@ -30,7 +30,7 @@ for (const [page, d] of Object.entries(PAGES)) {
     assert.ok(html.indexOf("sfr-page-hero") < html.indexOf(s));
     assert.ok(html.indexOf(s) < html.indexOf('aria-labelledby="sfr-loc-services-heading"'));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
-    const town = page.replace(/^mobile-tyre-fitting-/, "").split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+    const town = page.replace(/^mobile-tyre-fitting-/, "").split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ").replace("Boness", "Bo&rsquo;ness");
     assert.ok(d.alt.includes(town) && (d.title + d.text).includes(town), "town named");
   });
 
@@ -60,6 +60,8 @@ test("unknown details stay unsaid", () => {
   assert.doesNotMatch(t("mobile-tyre-fitting-harthill"), /fitted|changed|replaced|puncture/i);
   assert.doesNotMatch(t("mobile-tyre-fitting-west-lothian"), /fitted|changed|replaced|puncture/i);
   assert.doesNotMatch(t("mobile-tyre-fitting-armadale") + t("mobile-tyre-fitting-west-calder"), /we fitted|we replaced/i);
+  // Winchburgh, Whitburn and Linlithgow: he said a tyre was fitted, not that it was new.
+  for (const p of ["winchburgh", "whitburn", "linlithgow"]) assert.doesNotMatch(Object.values(PAGES[`mobile-tyre-fitting-${p}`]).join(" "), /new tyre/i, p);
   assert.match(t("mobile-tyre-fitting-wishaw"), /removed the nut/);
   assert.match(t("mobile-tyre-fitting-kirkliston"), /never repair a damaged van tyre/);
 });
