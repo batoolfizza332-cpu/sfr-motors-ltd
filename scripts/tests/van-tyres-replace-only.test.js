@@ -16,7 +16,7 @@ test("no page offers van, trade or fleet tyre repairs (visible text and schema)"
     for (const t of [flat(html), html.replace(/\s+/g, " ")]) {
       assert.doesNotMatch(t, /(fit|fits|fitting|fitted),?( replaces?)?( and|,) repairs? (?:<a[^>]*>)?(van|and replacement for vans|tyres on cars, vans)/i, f);
       assert.doesNotMatch(t, /fitting and repairs? for (?!SFR)[^.]*(trade|van|fleet)/i, f);
-      assert.doesNotMatch(t, /repairs?( or replace)? (the tyre at the yard|van tyres)(?<!don't repair van tyres)/i, f);
+      assert.doesNotMatch(t, /repairs?( or replace)? (the tyre at the yard|van tyres)(?<!don(?:'|&rsquo;)t repair van tyres)/i, f);
     }
   }
 });
