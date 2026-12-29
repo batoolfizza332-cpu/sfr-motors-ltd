@@ -63,3 +63,8 @@ test("unknown details stay unsaid", () => {
   assert.match(t("mobile-tyre-fitting-wishaw"), /removed the nut/);
   assert.match(t("mobile-tyre-fitting-kirkliston"), /never repair a damaged van tyre/);
 });
+
+// The Addiewell and Airdrie scenes used to be on the Linlithgow and Livingston pages (R3, 3 Dec 2026). One scene must not stand for two towns.
+test("Linlithgow and Livingston no longer show the Addiewell and Airdrie jobs", () => {
+  for (const f of fs.readdirSync(SITE).filter((x) => x.endsWith(".html"))) assert.doesNotMatch(read(f), /job-(roadside-verge-wheel-change|silver-suv-wheel-off-street)-/, f);
+});
