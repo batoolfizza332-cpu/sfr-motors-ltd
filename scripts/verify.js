@@ -1266,8 +1266,8 @@ const LOCATION_LINK_MAP = {
   "mobile-tyre-fitting-kirkliston.html": [["Broxburn", "broxburn.html"]],
   // Pilot town pages (1 Nov 2026), generated from data/locations-pilot.json.
   "mobile-tyre-fitting-uphall.html": [["Broxburn", "broxburn.html"], ["Livingston", "mobile-tyre-fitting-livingston.html"]],
-  "mobile-tyre-fitting-east-calder.html": [["Livingston", "mobile-tyre-fitting-livingston.html"]],
-  "mobile-tyre-fitting-mid-calder.html": [["West Calder", "mobile-tyre-fitting-west-calder.html"], ["Livingston", "mobile-tyre-fitting-livingston.html"]],
+  "mobile-tyre-fitting-east-calder.html": [["Mid Calder", "mobile-tyre-fitting-mid-calder.html"], ["Livingston", "mobile-tyre-fitting-livingston.html"]], // Mid Calder added 19 Dec (package A, needs owner yes at release)
+  "mobile-tyre-fitting-mid-calder.html": [["East Calder", "mobile-tyre-fitting-east-calder.html"], ["West Calder", "mobile-tyre-fitting-west-calder.html"], ["Livingston", "mobile-tyre-fitting-livingston.html"]], // East Calder added 19 Dec (package A, needs owner yes at release)
   "mobile-tyre-fitting-winchburgh.html": [["Broxburn", "broxburn.html"], ["Linlithgow", "mobile-tyre-fitting-linlithgow.html"], ["Kirkliston", "mobile-tyre-fitting-kirkliston.html"]],
 };
 // Every location page; an anchor in the paragraph above may only be one of these plain town names.
