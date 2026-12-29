@@ -42,7 +42,7 @@ test("no page names a recovery brand in our own copy", () => {
 test("what-is: describes our real process with the confirmed facts", () => {
   const t = text(read(`${WHAT}.html`));
   for (const re of [/tyre fitting machine and a wheel balancer/, /205\/55 R16/, /price on WhatsApp/, /call-out included/, /torque wrench/,
-    /15 to 20 minutes/, /locking wheel nut key/, /central tread/, /3\.5 tonnes/, /We don't tow/, /part-worn/]) assert.match(t, re);
+    /15 to 20 minutes/, /locking wheel nut key/, /central tread/, /We don't repair van tyres, run-flats or tyres with a foam or sealant lining/, /3\.5 tonnes/, /We don't tow/, /part-worn/]) assert.match(t, re);
   assert.doesNotMatch(t, /re-?check|re-?torque|alignment/i);
 });
 
@@ -55,7 +55,7 @@ test("what-is: photo exists in every size, is lazy and has dimensions and alt te
 
 test("winter Livingston: valve and road-salt section, linked to the tyre pressure page", () => {
   const html = read(`${WINTER}.html`);
-  assert.match(text(html), /dust caps/);
+  assert.match(text(html), /Keep the dust caps on all year round/);
   assert.match(text(html), /breakdown cover/);
   assert.match(main(html), /href="\/tyre-pressure-monitoring-system\/"/);
 });
