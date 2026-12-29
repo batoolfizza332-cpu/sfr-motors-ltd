@@ -56,7 +56,7 @@ test("foam-lined policy is ours and not attributed to a maker", () => {
 
 test("real jobs: town and size match the owner's facts", () => {
   const lin = text(read("tyre-care-and-flat-tyre-help-in-linlithgow.html"));
-  for (const re of [/265\/65 R19/, /255\/65 R19/, /35 minutes/, /leaf spring on the other side was broken/]) assert.match(lin, re);
+  for (const re of [/265\/65 R19/, /255\/65 R19/, /35 minutes/, /leaf spring on the same side as the flat was broken/]) assert.match(lin, re);
   assert.match(text(read("premium-or-budget-which-tyres-keep-you-safer.html")), /In Blackburn[^.]*215\/45 R17/);
 });
 
