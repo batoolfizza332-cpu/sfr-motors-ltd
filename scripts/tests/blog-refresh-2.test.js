@@ -68,3 +68,13 @@ test("photos exist in every size, are lazy, with dimensions and alt text", () =>
     for (const [, u] of m.matchAll(/(\/assets\/img\/[\w-]+\.(?:avif|webp))/g)) assert.ok(fs.existsSync(path.join(SITE, u)), u);
   }
 });
+
+test("no page contradicts our stricter repair limits", () => {
+  for (const f of ["puncture-repair-at-home-edinburgh.html", "mobile-tyre-repair-edinburgh-west-lothian.html"])
+    assert.match(text(read(f)).replace(/&nbsp;/g, " "), /[Oo]ur own limits? (is|are) stricter.*3 to 4 mm/, f);
+  const edin = text(read("puncture-repair-at-home-edinburgh.html"));
+  assert.match(edin, /never a tyre that has been repaired before/);
+  assert.doesNotMatch(edin, /tell you on the spot what applies/);
+  // FAQ schema must match the visible answer
+  assert.equal(read("mobile-tyre-repair-edinburgh-west-lothian.html").split("Our own limit is stricter: holes up to about 3 to 4 mm.").length - 1, 2);
+});
