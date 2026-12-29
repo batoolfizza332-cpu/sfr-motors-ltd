@@ -1,4 +1,4 @@
-// Twenty town pages: one real, owner-confirmed job photo each (owner facts 15, 16 and 29 Dec 2026; the last eight named on 29 Dec, evening).
+// Nineteen town pages (Edinburgh waits until 7 Jan 2027, PPC): one real, owner-confirmed job photo each (owner facts 15, 16 and 29 Dec 2026; the last seven named on 29 Dec, evening).
 //   node --test scripts/tests/town-photos.test.js
 "use strict";
 const test = require("node:test");
@@ -16,10 +16,10 @@ const section = (html) => {
   return html.slice(i, html.indexOf("</section>", i));
 };
 
-test("all twenty towns are covered and every text is different", () => {
+test("all nineteen towns are covered and every text is different", () => {
   const v = Object.values(PAGES);
-  assert.equal(v.length, 20);
-  for (const k of ["photo", "title", "h3", "alt", "text"]) assert.equal(new Set(v.map((x) => x[k])).size, 20, k);
+  assert.equal(v.length, 19);
+  for (const k of ["photo", "title", "h3", "alt", "text"]) assert.equal(new Set(v.map((x) => x[k])).size, 19, k);
 });
 
 for (const [page, d] of Object.entries(PAGES)) {
