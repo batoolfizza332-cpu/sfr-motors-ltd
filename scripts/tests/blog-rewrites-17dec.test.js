@@ -107,10 +107,11 @@ test("new contextual links come from non-Ads pages only; protected Ads pages unt
   assert.match(read("locking-wheel-nut-removal-industry-practice-disclaimer-requirements-and-wheel-damage-risk.html"), /href="\/emergency-wheel-nut-removal-what-to-do-if-youve-lost-the-key\/"/);
 });
 
-test("blog cards use the new titles; sitemap lastmod 2026-12-17 only for the 4 posts", () => {
+test("blog cards use the new titles; sitemap lastmod 2026-12-17 only for these posts", () => {
   const blog = read("blog.html");
   for (const p of Object.values(POSTS)) assert.ok(blog.includes(`aria-label="Read: ${p.h1.replace(/'/g, "'")}"`) || blog.includes("Read: Lost Your Locking Wheel Nut Key? What To Check First"));
   const sm = read("sitemap.xml");
   const changed = [...sm.matchAll(/<loc>([^<]*)<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.deepEqual(changed, Object.keys(POSTS).map((s) => `https://sfrmotors.co.uk/${s}/`).sort());
+  // The lost-key post moved to 2026-12-30 (new H3): see blog-refresh-30dec.test.js.
+  assert.deepEqual(changed, Object.keys(POSTS).filter((s) => !s.startsWith("emergency-wheel-nut")).map((s) => `https://sfrmotors.co.uk/${s}/`).sort());
 });
