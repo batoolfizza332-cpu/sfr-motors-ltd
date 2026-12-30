@@ -8,7 +8,7 @@ const path = require("path");
 
 const SITE = path.join(__dirname, "..", "..", "site");
 const SLUG = "how-old-are-my-tyres-dot-code";
-const DATE = "2027-01-02"; // release day
+const DATE = "2027-01-01"; // release day
 const read = (f) => fs.readFileSync(path.join(SITE, f), "utf8").replace(/\r\n/g, "\n");
 const page = () => read(`${SLUG}.html`);
 const main = (h) => h.match(/<main[\s\S]*<\/main>/)[0];
