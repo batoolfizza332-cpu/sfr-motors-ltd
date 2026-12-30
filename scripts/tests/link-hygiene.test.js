@@ -34,10 +34,10 @@ test("each formerly weakly linked page gets its new in-context link", () => {
 });
 
 // 17 Dec 2026: 4 of the 21 (the blog rewrites) moved on to lastmod 2026-12-17; see blog-rewrites-17dec.test.js.
-test("sitemap lastmod 2026-12-13 only on the 12 pages changed in that release and not changed since", () => {
+test("sitemap lastmod 2026-12-13 only on the 7 pages changed in that release and not changed since", () => {
   const sm = read("sitemap.xml");
   const changed = [...sm.matchAll(/<loc>https:\/\/sfrmotors\.co\.uk([^<]*)<\/loc>\s*<lastmod>2026-12-13<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.equal(changed.length, 12); // 17 before the town photos (29 Dec 2026) and the tyre-age link
+  assert.equal(changed.length, 7); // 17 before the town photos (29 and 30 Dec 2026) and the tyre-age link
   for (const u of ["/", "/mobile-tyre-fitting-bathgate/", "/tyre-pressure-monitoring-system/", "/mobile-tyre-repair/"]) assert.ok(changed.includes(u), u);
   assert.ok(!changed.includes("/mobile-tyre-puncture-repair/"));
 });

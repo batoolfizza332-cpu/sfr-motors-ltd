@@ -80,6 +80,48 @@ function townSections(base, t) {
   return { services, why, operate, cta };
 }
 
+// Owner-confirmed job for this town (data/town-photos.json), shown above the services. Same markup as the other town pages.
+function jobSection(page) {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "town-photos.json"), "utf8"))[page];
+  if (!d) return "";
+  const [w, h] = d.size;
+  const base = `/assets/img/job-${d.photo}`;
+  const sizes = "(min-width: 1080px) 526px, (min-width: 701px) calc(50vw - 46px), calc(100vw - 40px)";
+  const source = (ext) => `<source type="image/${ext}" srcset="${base}-640.${ext} 640w, ${base}-${w}.${ext} ${w}w" sizes="${sizes}">`;
+  return `<section class="sfr-guide" aria-labelledby="sfr-loc-jobs-heading">
+  <div class="sfr-guide__inner">
+    <div class="sfr-guide__head">
+      <div class="sfr-guide__eyebrow">From Our Own Jobs</div>
+      <h2 class="sfr-guide__title" id="sfr-loc-jobs-heading">${d.title}</h2>
+    </div>
+    <div class="sfr-guide__grid">
+      <figure class="sfr-photo__figure">
+        <picture>
+          ${source("avif")}
+          ${source("webp")}
+          <img
+            src="${base}-${w}.webp"
+            alt="${d.alt}"
+            loading="lazy"
+            decoding="async"
+            width="${w}"
+            height="${h}"
+          />
+        </picture>
+      </figure>
+      <div>
+      <div class="sfr-guide__item">
+        <h3>${d.h3}</h3>
+        <p>${d.text}</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+`;
+}
+
 function photo(p) {
   const set = (ext) => PHOTO_W.map((w) => `/assets/img/${p.file}-${w}.${ext} ${w}w`).join(", ");
   const sizes = "(min-width: 800px) 760px, calc(100vw - 40px)";
@@ -217,7 +259,7 @@ ${heroActions()}
 
 ${photo(t.photos[0])}
 
-${sec.services}
+${jobSection(`mobile-tyre-fitting-${t.slug}`)}${sec.services}
 
 ${sec.why}
 
