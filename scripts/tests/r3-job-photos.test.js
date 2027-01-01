@@ -47,7 +47,9 @@ for (const [page, name] of Object.entries(PAGES)) {
 test("every R3 image file exists, is light, and carries no EXIF/GPS", () => {
   for (const name of Object.values(PAGES)) {
     const files = fs.readdirSync(path.join(SITE, "assets", "img")).filter((f) => f.startsWith(name + "-"));
-    assert.equal(files.length, 4, `${name}: 2 sizes x AVIF/WebP`);
+    // 760 px photos already have a middle size; the others have small, 800 px and large
+    const sizes = files.some((f) => f.includes("-760.")) ? 2 : 3;
+    assert.equal(files.length, sizes * 2, `${name}: ${sizes} sizes x AVIF/WebP`);
     for (const f of files) {
       const buf = fs.readFileSync(path.join(SITE, "assets", "img", f));
       assert.ok(buf.length < 200 * 1024, `${f} is ${buf.length} bytes`);

@@ -75,7 +75,8 @@ for (const [town, p] of Object.entries(PAGES)) {
       assert.match(img, /width="\d+"[\s\S]*height="\d+"/);
       assert.match(img, /alt="[^"]{30,}"/);
       const files = fs.readdirSync(IMG).filter((f) => f.startsWith(n + "-"));
-      assert.equal(files.length, 4, n);
+      // small and large, plus an 800 px size when the large one is 1080 px or wider; each as AVIF and WebP
+      assert.equal(files.length, files.some((f) => +f.match(/-(\d+)\.\w+$/)[1] >= 1080) ? 6 : 4, n);
       for (const f of files) {
         const b = fs.readFileSync(path.join(IMG, f));
         assert.ok(b.length < 200 * 1024, `${f} ${b.length}`);
