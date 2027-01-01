@@ -38,7 +38,8 @@ for (const [page, d] of Object.entries(PAGES)) {
     const s = section(read(`${page}.html`));
     assert.match(s, new RegExp(`loading="lazy"[\\s\\S]*width="${d.size[0]}"[\\s\\S]*height="${d.size[1]}"`));
     const files = fs.readdirSync(IMG).filter((f) => f.startsWith(`job-${d.photo}-`));
-    assert.equal(files.length, 4);
+    // small and large, plus an 800 px size when the large one is 1080 px or wider; each as AVIF and WebP
+    assert.equal(files.length, files.some((f) => +f.match(/-(\d+)\.\w+$/)[1] >= 1080) ? 6 : 4);
     for (const f of files) {
       const b = fs.readFileSync(path.join(IMG, f));
       assert.ok(b.length < 210 * 1024, `${f} ${b.length}`);

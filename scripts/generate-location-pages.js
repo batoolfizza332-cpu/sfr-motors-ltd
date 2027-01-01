@@ -17,7 +17,7 @@ const DATA = path.join(ROOT, "data", "locations-pilot.json");
 const BASE_FILE = "mobile-tyre-fitting-armadale.html";
 const BASE_TOWN = "Armadale";
 const DOMAIN = "https://sfrmotors.co.uk";
-const PHOTO_W = [640, 1200];
+const PHOTO_W = [640, 800, 1200];
 const PHOTO_H = { 640: 360, 1200: 675 };
 
 const esc = (s) => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -87,7 +87,8 @@ function jobSection(page) {
   const [w, h] = d.size;
   const base = `/assets/img/job-${d.photo}`;
   const sizes = "(min-width: 1080px) 526px, (min-width: 701px) calc(50vw - 46px), calc(100vw - 40px)";
-  const source = (ext) => `<source type="image/${ext}" srcset="${base}-640.${ext} 640w, ${base}-${w}.${ext} ${w}w" sizes="${sizes}">`;
+  const widths = w >= 1080 ? [640, 800, w] : [640, w]; // a middle size only helps when the large file is much bigger
+  const source = (ext) => `<source type="image/${ext}" srcset="${widths.map((n) => `${base}-${n}.${ext} ${n}w`).join(", ")}" sizes="${sizes}">`;
   return `<section class="sfr-guide" aria-labelledby="sfr-loc-jobs-heading">
   <div class="sfr-guide__inner">
     <div class="sfr-guide__head">
