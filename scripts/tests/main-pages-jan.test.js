@@ -13,8 +13,8 @@ const sec = (f) => (read(f).match(/<section class="sfr-guide" aria-labelledby="s
 const PAGES = {
   "mobile-tyre-fitting.html": [/A clear photo of the numbers on the side of the tyre/, /fitted and balanced where your car is parked/, /tyres you have bought yourself/, /front tyre with age cracks/],
   "mobile-tyre-replacement.html": [/AO is Audi, MO is Mercedes/, /recommend the tyre your car maker approves first/, /write on the job sheet that it was your choice/, /don't sell or fit part-worn tyres/],
-  "emergency-mobile-tyre-fitting.html": [/Leave the car where it is, as long as it's safe there/, /get behind the safety barrier/, /about 35 minutes to lower/, /cracked alloy wheel needs replacing/],
-  "van-tyre-replacement.html": [/The C means it is a commercial tyre/, /up to 3\.5 tonnes/, /We don't repair van tyres/, /Mid Calder/, /Whitburn/],
+  "emergency-mobile-tyre-fitting.html": [/Leave the car where it is, as long as it's safe there/, /pull into a service area/, /emergency area or the hard shoulder/, /wheels turned to the left/, /get behind the safety barrier/, /Don't go back to the car, and don't try to change the wheel/, /Call 999 straight away and ask for the police/, /can mean an MOT fail/, /about 35 minutes to lower/, /cracked alloy wheel needs replacing/],
+  "van-tyre-replacement.html": [/The C means it is a commercial tyre/, /up to 3\.5 tonnes/, /We don't repair van tyres/, /Whitburn/, /Only if the load index is high enough/],
   "caravan-trailer-tyre-fitting.html": [/1\.6 mm/, /last four digits/, /over 5 years old/],
   "mobile-tyre-fitting-edinburgh.html": [/house near the city/, /amber lights and safety cones/, /trams/],
 };
