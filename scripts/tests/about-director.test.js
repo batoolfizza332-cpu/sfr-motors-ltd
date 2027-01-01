@@ -11,7 +11,7 @@ const sec = () => (read("about.html").match(/<section class="sfr-about" aria-lab
 const text = () => sec().replace(/<\/?(strong|a)\b[^>]*>/g, "").replace(/<[^>]+>/g, " ").replace(/&rsquo;/g, "'").replace(/\s+/g, " ");
 
 test("the director is named, with his own experience and not the company's age", () => {
-  assert.match(text(), /Our director, Syed Shoaib Raza, has worked in the tyre trade for about seven years\./);
+  assert.match(text(), /Our director, Syed Shoaib Raza, has about 15 years of experience as a mechanic and about seven years in the tyre trade\./);
   assert.doesNotMatch(text(), /SFR Motors Ltd has (been|worked)[^.]*years|founded|established|since 20\d\d/i);
 });
 
