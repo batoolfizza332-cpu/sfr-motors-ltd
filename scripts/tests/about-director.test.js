@@ -16,7 +16,7 @@ test("the director is named, with his own experience and not the company's age",
 });
 
 test("the working rules are the owner's confirmed ones", () => {
-  for (const re of [/repair a puncture from the inside/, /never plug a tyre from the outside/, /don't repair tyres over 5 years old/, /don't sell or fit part-worn tyres/, /agree the price before we set off/]) assert.match(text(), re);
+  for (const re of [/repair a puncture from the inside/, /never plug a tyre from the outside/, /only in the centre of the tread/, /damage is at the side, we would rather turn the job down than repair it/, /tread is down to 1\.6 mm, the legal minimum for a car, we don't repair the tyre/, /don't repair tyres over 5 years old either/, /don't sell or fit part-worn tyres/, /agree the price before we set off/]) assert.match(text(), re);
 });
 
 test("no banned or unproven claims, no private details", () => {
@@ -29,6 +29,6 @@ test("links go to live pages and the sitemap date is the release day", () => {
   assert.deepEqual(links, ["puncture-repairs-whats-actually-being-done-to-your-tyre", "how-old-are-my-tyres-dot-code"]);
   for (const l of links) assert.ok(fs.existsSync(path.join(SITE, `${l}.html`)), l);
   // .sfr-operate__text carries the site link colour; without it links are browser blue on black
-  assert.match(sec(), /<p class="sfr-about__text sfr-operate__text">\s*We keep/);
+  assert.match(sec(), /<p class="sfr-about__text sfr-operate__text">\s*We <a/);
   assert.match(read("sitemap.xml"), /\/about-us\/<\/loc>\s*<lastmod>2027-01-01<\/lastmod>/);
 });
