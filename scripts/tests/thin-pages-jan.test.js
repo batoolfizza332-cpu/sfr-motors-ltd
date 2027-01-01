@@ -35,6 +35,7 @@ test("asymmetric and directional: how to check, and what the MOT manual says", (
   const t = text("asymmetric-and-directional-tyres-difference");
   assert.match(t, /at the top of the wheel, the arrow should point towards the front of the car/);
   assert.match(t, /an asymmetric tyre fitted the wrong way round is not a reason to fail/);
+  assert.match(t, /only about asymmetric tyres, so don.t assume the same for directional ones/);
   assert.ok(read("asymmetric-and-directional-tyres-difference.html").includes(MOT));
 });
 
@@ -48,6 +49,7 @@ test("radial: how to recognise one, and no mixing on one axle", () => {
 test("choosing tyres: same-axle rule and the real wrong-size job", () => {
   const t = text("our-tyre-range");
   assert.match(t, /different sizes on the same axle/);
+  assert.match(t, /Apart from that rule, check the load index against your handbook/);
   assert.match(t, /265\/65 R19, but the tyre on the pickup was 255\/65 R19/);
 });
 
