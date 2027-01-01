@@ -31,7 +31,7 @@ for (const [f, facts] of Object.entries(PAGES)) {
     assert.equal(new Set(ids).size, ids.length, "duplicate id");
     assert.equal((h.match(/<h1\b/g) || []).length, 1);
     const url = h.match(/rel="canonical" href="([^"]+)"/)[1];
-    assert.match(read("sitemap.xml"), new RegExp(`<loc>${url.replace(/[.?]/g, "\\$&")}</loc>\\s*<lastmod>2027-01-02</lastmod>`));
+    assert.match(read("sitemap.xml"), new RegExp(`<loc>${url.replace(/[.?]/g, "\\$&")}</loc>\\s*<lastmod>2027-01-01</lastmod>`));
   });
 }
 
