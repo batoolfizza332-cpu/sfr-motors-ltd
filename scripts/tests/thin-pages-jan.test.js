@@ -64,3 +64,14 @@ test("vans: replaced not repaired, 3.5 tonnes, and the Bathgate Sprinter job as 
 test("no page has an empty link", () => {
   for (const f of fs.readdirSync(SITE).filter((x) => x.endsWith(".html"))) assert.doesNotMatch(read(f), /<a\b[^>]*\shref="\s*"/, f);
 });
+
+test("a page shown at a folder address (/name/) has no relative link, which would 404 there", () => {
+  const bad = [];
+  for (const f of fs.readdirSync(SITE).filter((x) => x.endsWith(".html"))) {
+    const h = read(f);
+    const canonical = (h.match(/rel="canonical" href="https:\/\/sfrmotors\.co\.uk(\/[^"]*)"/) || [])[1] || "";
+    if (!/^\/.+\/$/.test(canonical)) continue;
+    for (const [, href] of h.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) if (!/^(\/|#|https?:|tel:|mailto:|sms:)/.test(href)) bad.push(`${f} -> ${href}`);
+  }
+  assert.deepEqual(bad, []);
+});
